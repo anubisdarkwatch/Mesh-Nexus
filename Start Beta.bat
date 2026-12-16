@@ -1,10 +1,10 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Mesh Nexus - Windows Beta 01
+title Mesh Nexus - 0.5.0-beta.1
 set PYTHONUTF8=1
 set PYTHONDONTWRITEBYTECODE=1
-for %%V in (3.12 3.11) do (
+for %%V in (3.12 3.13 3.11) do (
   py -%%V -c "import sys" >nul 2>&1
   if not errorlevel 1 (
     py -%%V start.py

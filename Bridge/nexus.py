@@ -2,6 +2,7 @@ import platform, sys, importlib.metadata, os, sqlite3, csv, io, asyncio, json, t
 from collections import deque
 from contextlib import contextmanager, asynccontextmanager
 from pathlib import Path
+from usb_ports import normalize
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT=Path(__file__).resolve().parent
@@ -58,10 +59,10 @@ def network_endpoint(raw, protocol):
 def validate_settings(d, old):
     new={}
     for p in ('MT','MC'):
-        raw=d[p]; mode=raw.get('transport','usb'); port=raw.get('port','').strip().upper(); address=raw.get('address','').strip(); ch=raw['channel']
+        raw=d[p]; mode=raw.get('transport','usb'); port=raw.get('port','').strip(); address=raw.get('address','').strip(); ch=raw['channel']
         if mode not in ('usb','ble','tcp') or type(ch) is not int or not 0<=ch<=7: raise ValueError('Invalid transport or channel (0–7)')
-        if mode=='usb' and not re.fullmatch(r'COM[1-9][0-9]{0,3}',port): raise ValueError('Invalid COM port')
-        if mode=='ble' and not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}',address): raise ValueError('Select a Windows BLE address from the scan')
+        if mode=='usb': port=normalize(port)
+        if mode=='ble' and not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}',address): raise ValueError('Select a compatible BLE address. Use USB for this beta.')
         new[p]=dict(port=port,channel=ch,transport=mode,address=address.upper(),host=raw.get('host','').strip(),tcp_port=raw.get('tcp_port',4403 if p=='MT' else 5000))
         if mode=='tcp': new[p]['host'],new[p]['tcp_port']=network_endpoint(raw,p)
     a,b=new['MT'],new['MC']
@@ -420,7 +421,7 @@ def main():
                 for package in ('meshtastic','meshcore','bleak','pycryptodome'):
                     try: versions[package]=importlib.metadata.version(package)
                     except importlib.metadata.PackageNotFoundError: versions[package]='not installed'
-                return self.reply(dict(version='0.4.5-beta.1',simulator=n.sim,platform=platform.system(),os_release=platform.release(),python=platform.python_version(),packages=versions,status=state['status'],transport={p:state['config'][p].get('transport','usb') for p in ('MT','MC')},uptime=state['uptime'],count=state['count'],attempts=state['attempts'],mt_disconnects=state['mt_disconnects'],mt_recoveries=state['mt_recoveries'],mt_health_at=state['mt_health_at'],mc_health_at=state['mc_health_at'],rf=state['rf']))
+                return self.reply(dict(version='0.5.0-beta.1',simulator=n.sim,platform=platform.system(),os_release=platform.release(),python=platform.python_version(),packages=versions,status=state['status'],transport={p:state['config'][p].get('transport','usb') for p in ('MT','MC')},uptime=state['uptime'],count=state['count'],attempts=state['attempts'],mt_disconnects=state['mt_disconnects'],mt_recoveries=state['mt_recoveries'],mt_health_at=state['mt_health_at'],mc_health_at=state['mc_health_at'],rf=state['rf']))
             self.reply({},404)
         def do_POST(self):
             if self.headers.get('Host')!='127.0.0.1:8765' or self.headers.get('X-Nexus-Token')!=token: return self.reply({},403)

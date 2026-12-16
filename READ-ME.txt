@@ -1,24 +1,37 @@
-MESH NEXUS | Windows Bridge Beta 01 | Anubis Darkwatch
+MESH NEXUS   /   ANUBIS DARKWATCH   /   USB beta 0.5.0-beta.1
 
-Extract the entire ZIP, then open START-HERE.html in your browser.
-Start Beta.bat launches either a no-radio simulator or the two-radio USB bridge.
-Use 64-bit Windows 10/11 and Python 3.11 or 3.12. No custom radio firmware required.
+Extract the whole ZIP into a fresh, writable folder. Open START-HERE.html.
+Use 64-bit Python 3.11, 3.12 or 3.13 and a browser. No radios needed for option 1.
 
-One operator runs the bridge. Each helper uses a separate native client and
-radio. Keep forwarding paused until both networks agree to the test. Stop
-the console with Ctrl+C when finished. Browser close alone leaves it running.
+macOS and Linux
+  Open Terminal in this folder and run
+    sh start.sh
+  On macOS type cd followed by a space, drag the folder into Terminal and
+  press Return to enter the folder. Then run the command above.
 
-Please send only the reviewed feedback TXT from START-HERE.html to the organizer.
-Share the original ZIP only. Never share the used folder or a message database.
+Raspberry Pi OS 64-bit
+  Desktop uses the Linux command. For SSH, see docs/raspberry-pi.md
+  and run sh start-pi.sh on the Pi.
 
-Based on Mesh Nexus v0.4.5 with local fonts. This portable beta asks for USB
-mapping on each run. Work from a fresh folder separate from any other install.
-Unsigned beta. Designed for a supervised private test, no background service.
+Windows 10/11 x64
+  Run Start Beta.bat
 
-Developer tests (optional, from the extracted root, Python 3.11/3.12)
-  python -B checks/bridge_smoke.py
+1   Try the simulator. Open http://127.0.0.1:8765/ if needed.
+4   Install USB packages and list ports without opening the radios.
+2   Map dedicated Meshtastic and MeshCore USB Companion radios.
+3   View the local guide and save feedback.
+
+Restart the launcher between steps. For live use, select SET then the
+two devices and channel slots. Review and type START. Use opt-in test
+channels only. Manual sends can transmit even while forwarding is paused.
+Keep the terminal open. Press Ctrl+C there to stop the bridge.
+Keep the working folder private. Share only the original ZIP and reviewed
+feedback, never your used folder, logs, settings or message history.
+
+Optional developer checks from the project root with the app stopped
+  python3 -B checks/bridge_smoke.py
+  .venv/bin/python -B checks/virtual_usb.py   (Linux after option 4)
   cd Bridge
-  python -B -m unittest discover -s ../checks
+  python3 -B -m unittest discover -s ../checks
   node ../checks/test_boot.cjs
   node ../checks/test_appearance.cjs
-The HTTP smoke test uses 127.0.0.1 port 8765 in simulation. Close the app first.
