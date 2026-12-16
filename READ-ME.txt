@@ -1,0 +1,24 @@
+MESH NEXUS | Windows Bridge Beta 01 | Anubis Darkwatch
+
+Extract the entire ZIP, then open START-HERE.html in your browser.
+Start Beta.bat launches either a no-radio simulator or the two-radio USB bridge.
+Use 64-bit Windows 10/11 and Python 3.11 or 3.12. No custom radio firmware required.
+
+One operator runs the bridge. Each helper uses a separate native client and
+radio. Keep forwarding paused until both networks agree to the test. Stop
+the console with Ctrl+C when finished. Browser close alone leaves it running.
+
+Please send only the reviewed feedback TXT from START-HERE.html to the organizer.
+Share the original ZIP only. Never share the used folder or a message database.
+
+Based on Mesh Nexus v0.4.5 with local fonts. This portable beta asks for USB
+mapping on each run. Work from a fresh folder separate from any other install.
+Unsigned beta. Designed for a supervised private test, no background service.
+
+Developer tests (optional, from the extracted root, Python 3.11/3.12)
+  python -B checks/bridge_smoke.py
+  cd Bridge
+  python -B -m unittest discover -s ../checks
+  node ../checks/test_boot.cjs
+  node ../checks/test_appearance.cjs
+The HTTP smoke test uses 127.0.0.1 port 8765 in simulation. Close the app first.
