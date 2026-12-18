@@ -50,7 +50,10 @@ def fit(s, limit=140):
     return s if len(b)<=limit else b[:limit-3].decode('utf-8','ignore')+'...'
 
 def network_endpoint(raw, protocol):
-    host=raw.get('host','').strip().lower()
+    raw_host=raw.get('host','')
+    if raw_host is None: raw_host=''
+    if not isinstance(raw_host,str): raise ValueError('Enter an IPv4 address or hostname, not a URL')
+    host=raw_host.strip().lower()
     port=raw.get('tcp_port',4403 if protocol=='MT' else 5000)
     if type(port) is not int or not 1<=port<=65535: raise ValueError('TCP port must be 1–65535')
     try: ipaddress.IPv4Address(host)
@@ -59,13 +62,21 @@ def network_endpoint(raw, protocol):
     return host,port
 
 def validate_settings(d, old):
+    if not isinstance(d,dict): raise ValueError('Invalid settings payload')
     new={}
     for p in ('MT','MC'):
-        raw=d[p]; mode=raw.get('transport','usb'); port=raw.get('port','').strip(); address=raw.get('address','').strip(); ch=raw['channel']
+        raw=d.get(p)
+        if not isinstance(raw,dict) or 'channel' not in raw: raise ValueError('Invalid transport or channel (0–7)')
+        mode=raw.get('transport') or 'usb'
+        port_raw=raw.get('port'); addr_raw=raw.get('address'); host_raw=raw.get('host')
+        port=(port_raw if isinstance(port_raw,str) else '').strip()
+        address=(addr_raw if isinstance(addr_raw,str) else '').strip()
+        host=(host_raw if isinstance(host_raw,str) else '').strip()
+        ch=raw['channel']
         if mode not in ('usb','ble','tcp') or type(ch) is not int or not 0<=ch<=7: raise ValueError('Invalid transport or channel (0–7)')
         if mode=='usb': port=normalize(port)
         if mode=='ble' and not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}',address): raise ValueError('Select a compatible BLE address. Use USB for this release candidate.')
-        new[p]=dict(port=port,channel=ch,transport=mode,address=address.upper(),host=raw.get('host','').strip(),tcp_port=raw.get('tcp_port',4403 if p=='MT' else 5000))
+        new[p]=dict(port=port,channel=ch,transport=mode,address=address.upper(),host=host,tcp_port=raw.get('tcp_port',4403 if p=='MT' else 5000))
         if mode=='tcp': new[p]['host'],new[p]['tcp_port']=network_endpoint(raw,p)
     a,b=new['MT'],new['MC']
     def identity(c):
@@ -105,6 +116,13 @@ class Nexus:
         self.manual=Manual(self)
         self.links={p:Link(self.started,sim) for p in self.out}
         self.rf={p:{} for p in self.out}; self.mc_health_at=None; self.mt_health_at=None; self.mt_disconnects=0; self.mt_recoveries=0; self.mt_needs_recovery=False
+    def close(self):
+        self.stop.set()
+        with self.lock:
+            if getattr(self,'db',None) is not None:
+                try: self.db.close()
+                except sqlite3.Error: pass
+                self.db=None
     def mt_link_lost(self,reason):
         with self.lock:
             if self.status["MT"]=="Connected":
@@ -125,7 +143,9 @@ class Nexus:
             row={'time':time.strftime('%Y-%m-%d %H:%M:%S'),'kind':kind,'text':str(text)}; self.events.append(row)
             if kind.endswith((' RX',' TX')):
                 p,direction=kind.split(); now=time.monotonic(); self.activity[p][direction]=now; self.traffic.append((now,p,direction))
-                try: self.db.execute('INSERT INTO events(time,kind,text) VALUES (?,?,?)',tuple(row.values())); self.db.commit()
+                try:
+                    if self.db is not None:
+                        self.db.execute('INSERT INTO events(time,kind,text) VALUES (?,?,?)',tuple(row.values())); self.db.commit()
                 except sqlite3.Error as e: print('History error:',e,flush=True)
         print(kind,text,flush=True)
     def state(self,p,s):
@@ -302,7 +322,8 @@ class Nexus:
                     elif pipe is not None: pipe.close()
                 finally:
                     if gate: BLE_GATE.release()
-            self.retrying('MT'); self.wait_retry('MT')
+            if not self.stop.is_set():
+                self.retrying('MT'); self.wait_retry('MT')
     def mt_worker(self):
         if self.cfg['MT'].get('transport') in ('ble','tcp'): return self.mt_ble_worker()
         from pubsub import pub
@@ -316,7 +337,8 @@ class Nexus:
             def rx(packet,interface):
                 if interface is not iface or not iface: return
                 if packet.get('to')!=0xffffffff and packet.get('toId')!='^all': return
-                if packet.get('from')==getattr(getattr(iface,'myInfo',None),'my_node_num',None): return
+                my_num=getattr(getattr(iface,'myInfo',None),'my_node_num',None)
+                if my_num is not None and packet.get('from')==my_num: return
                 user=(getattr(iface,'nodesByNum',None) or {}).get(packet.get('from'),{}).get('user',{})
                 sender=user.get('longName') or packet.get('fromId') or str(packet.get('from','unknown'))
                 self.record_rf('MT',packet.get('rxRssi'),packet.get('rxSnr'))
@@ -360,7 +382,8 @@ class Nexus:
                 if iface:
                     try: iface.close()
                     except Exception: pass
-            self.retrying('MT'); self.wait_retry('MT')
+            if not self.stop.is_set():
+                self.retrying('MT'); self.wait_retry('MT')
     async def mc_worker(self):
         from meshcore import MeshCore, EventType
         while not self.stop.is_set():
@@ -410,7 +433,8 @@ class Nexus:
                 if mc:
                     try: await asyncio.wait_for(mc.disconnect(),5)
                     except Exception: pass
-            self.retrying('MC'); await self.async_wait_retry('MC')
+            if not self.stop.is_set():
+                self.retrying('MC'); await self.async_wait_retry('MC')
     def start(self):
         def guarded(fn,p):
             try: fn()
@@ -422,7 +446,7 @@ class Nexus:
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--simulate',action='store_true'); ap.add_argument('--no-browser',action='store_true'); args=ap.parse_args()
     path=ROOT/'config.json'
-    cfg=json.loads((path if path.exists() else ROOT/'config.example.json').read_text())
+    cfg=json.loads((path if path.exists() else ROOT/'config.example.json').read_text(encoding='utf-8'))
     if not args.simulate:
         cfg=validate_settings(cfg,cfg)
     else:
@@ -437,7 +461,7 @@ def main():
             if self.path=='/network-art.jpg': return self.reply((ROOT/'network-art.jpg').read_bytes(),typ='image/jpeg')
             if self.path=='/header-art.jpg': return self.reply((ROOT/'header-art.jpg').read_bytes(),typ='image/jpeg')
             if self.path=='/api/history':
-                with n.lock: rows=n.db.execute('SELECT time,kind,text FROM events ORDER BY id DESC LIMIT 500').fetchall()
+                with n.lock: rows=n.db.execute('SELECT time,kind,text FROM events ORDER BY id DESC LIMIT 500').fetchall() if n.db is not None else []
                 return self.reply([dict(zip(('time','kind','text'),r)) for r in reversed(rows)])
             if self.path in ('/nexus-logo.png','/nexus.ico'):
                 name=self.path[1:]; return self.reply((ROOT/name).read_bytes(),typ='image/png' if name.endswith('.png') else 'image/x-icon')
@@ -453,11 +477,14 @@ def main():
                 return self.reply(dict(version='1.0.0-rc.1',simulator=n.sim,platform=platform.system(),os_release=platform.release(),python=platform.python_version(),packages=versions,health=state['health'],status=state['status'],transport={p:state['config'][p].get('transport','usb') for p in ('MT','MC')},uptime=state['uptime'],count=state['count'],attempts=state['attempts'],mt_disconnects=state['mt_disconnects'],mt_recoveries=state['mt_recoveries'],mt_health_at=state['mt_health_at'],mc_health_at=state['mc_health_at'],rf=state['rf']))
             self.reply({},404)
         def do_POST(self):
-            if self.headers.get('Host')!='127.0.0.1:8765' or self.headers.get('X-Nexus-Token')!=token: return self.reply({},403)
+            if self.headers.get('Host')!='127.0.0.1:8765' or not secrets.compare_digest(self.headers.get('X-Nexus-Token',''),token): return self.reply({},403)
+            if self.path not in ('/api','/api/action'): return self.reply({},404)
             try:
                 length=int(self.headers.get('Content-Length','0'))
                 if not 0<length<8192: raise ValueError('Invalid request size')
-                d=json.loads(self.rfile.read(length)); action=d['action']
+                d=json.loads(self.rfile.read(length))
+                if not isinstance(d,dict) or 'action' not in d: raise ValueError('Invalid request payload')
+                action=d['action']
                 if action=='toggle':
                     if not isinstance(d['enabled'],bool): raise ValueError('Invalid setting')
                     if d['enabled'] and any(v not in ('Connected','Simulator') for v in n.snapshot()['status'].values()):
@@ -467,7 +494,7 @@ def main():
                     if n.sim: raise ValueError('Settings are read-only in simulator')
                     if n.enabled: raise ValueError('Pause forwarding first')
                     new=validate_settings(d,cfg)
-                    temp=ROOT/'config.tmp'; temp.write_text(json.dumps(new,indent=2)); temp.replace(ROOT/'config.json')
+                    temp=ROOT/'config.tmp'; temp.write_text(json.dumps(new,indent=2),encoding='utf-8'); temp.replace(ROOT/'config.json')
                     n.log('SYSTEM','Settings saved; restart required')
                 elif action=='reconnect':
                     n.request_reconnect(d['radio'])
@@ -503,5 +530,5 @@ def main():
     if not args.no_browser: webbrowser.open('http://127.0.0.1:8765')
     try: server.serve_forever()
     except KeyboardInterrupt: pass
-    finally: n.stop.set(); server.server_close()
+    finally: n.close(); server.server_close()
 if __name__=='__main__': main()

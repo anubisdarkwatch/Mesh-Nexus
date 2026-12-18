@@ -69,7 +69,7 @@ def mapping(ports, old):
 def usb(browser):
     from serial.tools import list_ports
     path = app / "config.json"
-    cfg = json.loads((path if path.exists() else app / "config.example.json").read_text())
+    cfg = json.loads((path if path.exists() else app / "config.example.json").read_text(encoding="utf-8"))
     print("Close apps using the gateway radios. Connect one at a time to identify each. Q cancels.")
     while True:
         ports = discovery(list_ports.comports())
@@ -97,7 +97,7 @@ def usb(browser):
             continue
         available()
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(new, indent=2))
+        tmp.write_text(json.dumps(new, indent=2), encoding="utf-8")
         tmp.replace(path)
         return run([sys.executable, "nexus.py", *browser])
 
@@ -110,11 +110,11 @@ def prepare():
     flag = env / "ready-usb-v1"
     if not python.exists() or not (env / "pyvenv.cfg").exists():
         run([sys.executable, "-m", "venv", env])
-    if not flag.exists() or flag.read_text() != key:
+    if not flag.exists() or flag.read_text(encoding="utf-8") != key:
         run([python, "-m", "pip", "install", "--disable-pip-version-check", "--only-binary=:all:", "-r", spec])
     run([python, "-m", "pip", "check"])
     run([python, "preflight.py"])
-    flag.write_text(key)
+    flag.write_text(key, encoding="utf-8")
     return python
 
 

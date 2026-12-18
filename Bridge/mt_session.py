@@ -20,7 +20,8 @@ def run_session(pipe, cfg):
     def rx(packet, interface):
         if interface is not iface or iface is None or lost.is_set(): return
         if packet.get('to') != 0xffffffff and packet.get('toId') != '^all': return
-        if packet.get('from') == getattr(getattr(iface,'myInfo',None),'my_node_num',None): return
+        my_num = getattr(getattr(iface,'myInfo',None),'my_node_num',None)
+        if my_num is not None and packet.get('from') == my_num: return
         user = (getattr(iface,'nodesByNum',None) or {}).get(packet.get('from'),{}).get('user',{})
         sender = user.get('longName') or packet.get('fromId') or str(packet.get('from','unknown'))
         emit('rf',packet.get('rxRssi'),packet.get('rxSnr'))
