@@ -1,42 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mesh Nexus Command Center</title><link rel="icon" href="/nexus.ico"><style>
-:root{color-scheme:dark;--red:#ff484e;--gold:#ffca76;--mt:#62f5a4;--mc:#c4a0ff;--line:#49282e}*{box-sizing:border-box}body{margin:0;background:#09090c;color:#eee;font:14px 'Segoe UI',sans-serif}header{display:flex;align-items:center;gap:22px;padding:18px 24px;background:linear-gradient(90deg,#18090c 35%,transparent),url('/header-art.jpg') right center/auto 100% no-repeat;border-bottom:1px solid #a82e35;min-height:142px}header img{width:110px;border-radius:20px;box-shadow:0 0 25px #f3333340}h1{font-size:clamp(25px,3vw,46px);letter-spacing:5px;color:var(--gold);margin:4px 0;text-shadow:0 0 20px #ff733566}small,.muted{color:#aaa;letter-spacing:.7px}.shell{display:grid;grid-template-columns:178px minmax(0,1fr);min-height:calc(100vh - 148px)}nav{padding:15px 10px;background:linear-gradient(#1b0d11,#09090c);border-right:1px solid var(--line)}nav button{display:block;width:100%;text-align:left;margin-bottom:8px;padding:13px}button,input,select{font:inherit;color:inherit;background:#191318;border:1px solid #714047;border-radius:6px;padding:10px}button{cursor:pointer}button:hover,button.active{background:#7c2029;box-shadow:0 0 14px #f33a3330}button:disabled{opacity:.45;cursor:not-allowed}main{padding:14px;min-width:0}.panel{background:linear-gradient(145deg,#1b1216,#101014 65%);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0;box-shadow:inset 0 1px #ffffff08}h2{font-size:13px;letter-spacing:1.4px;margin:0 0 14px;color:var(--red)}.status,.metrics{display:grid;gap:10px;margin-bottom:12px}.status{grid-template-columns:1fr 1fr 1.3fr}.metrics{grid-template-columns:repeat(5,1fr)}.metric strong{display:block;font:30px Consolas,monospace;margin-top:5px}.mt{color:var(--mt)}.mc{color:var(--mc)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#b66; margin-right:7px}.dot.on{background:#66f99a;box-shadow:0 0 10px #66f99a}.layout{display:grid;grid-template-columns:minmax(300px,2fr) minmax(205px,1fr) minmax(230px,1fr);gap:12px}.stack{display:grid;gap:12px;align-content:start}.chat,.log{height:440px;overflow:auto;scrollbar-color:#77373d #141014}.bubble{padding:12px;margin:8px 0;border:1px solid #354b40;border-radius:8px;background:#13221c;overflow-wrap:anywhere}.bubble.mc{background:#20172b;border-color:#4a365e}.bubble.tx{background:#211417;border-color:#65333a;color:#eee}.bubble small{display:block;margin-bottom:5px;font:11px Consolas}.logline{padding:9px 0;border-bottom:1px solid #32272b;font:12px/1.5 Consolas;overflow-wrap:anywhere}.compose{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}.compose input{flex:1;min-width:120px}.primary{background:#8c202b;border-color:#ff5058}table{width:100%;border-collapse:collapse}td,th{padding:9px 4px;border-bottom:1px solid #33272d;text-align:left;overflow-wrap:anywhere}label{display:block;margin:12px 0 5px}.hidden{display:none!important}.section{margin-bottom:12px}.notice{color:var(--gold);min-height:20px;margin:8px 0}.side-logo{width:90%;opacity:.35;margin:30px auto;display:block}.wide{max-width:900px}.fieldrow{display:flex;gap:12px;flex-wrap:wrap}.fieldrow input{width:110px}@media(max-width:1200px){.layout{grid-template-columns:2fr 1fr}.layout>.relay{grid-column:1/-1}.relay .log{height:180px}}@media(max-width:800px){.shell{grid-template-columns:1fr}nav{display:flex;overflow:auto;gap:6px}nav button{width:auto;white-space:nowrap}.side-logo{display:none}.layout,.status{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}header{padding:12px}header img{width:80px}}
-
 @font-face{font-family:Audiowide;src:url('/Audiowide-Regular.ttf') format('truetype');font-display:swap}@font-face{font-family:Orbitron;src:url('/Orbitron.ttf') format('truetype');font-weight:400 900;font-display:swap}@font-face{font-family:Jakarta;src:url('/PlusJakartaSans.ttf') format('truetype');font-weight:200 800;font-display:swap}
-body{font:600 15px/1.55 Jakarta,'Segoe UI',sans-serif}header small{font-family:Orbitron,'Segoe UI',sans-serif;font-weight:700;letter-spacing:1.3px}h1{font-family:Audiowide,'Segoe UI',sans-serif;font-weight:400;letter-spacing:2px;background:linear-gradient(#fff5d0,#ffca76 55%,#d28c38);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 9px #ff553a66)}h2{font-size:15px;font-weight:800;letter-spacing:.2px}button,input,select{border-radius:11px;font-weight:700}button{min-height:42px}.panel{border-radius:15px}.bubble{border-radius:15px;font-weight:600;font-size:15px}.bubble small{font:600 12px Jakarta,'Segoe UI',sans-serif}.metric strong{font:800 30px Jakarta,'Segoe UI',sans-serif}.fieldrow input{width:190px}.radiofields{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.radiofields input,.radiofields select{width:100%}.scanitem{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.scanitem span{flex:1}header{min-height:158px}small,.muted{letter-spacing:0}
-
-:root{--ui-size:15px}body{font-size:var(--ui-size)}.bubble{font-size:var(--ui-size)}.activity{display:inline-flex;gap:5px;float:right}.activity span{font:700 11px Jakarta,'Segoe UI',sans-serif;border:1px solid #454047;border-radius:6px;padding:2px 6px;color:#aaa}.activity .lit{color:var(--mt);border-color:var(--mt);animation:pulse .65s alternate infinite}.dot.wait{background:var(--gold);animation:pulse .8s alternate infinite}@keyframes pulse{to{opacity:.4}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}.txnote{font-size:12px;color:#b9a4a7;margin-top:5px}.traffic{display:flex;height:62px;align-items:end;gap:4px;margin:8px 0}.traffic>div{display:flex;align-items:end;gap:2px;flex:1;height:100%}.traffic i{display:block;flex:1;border-radius:3px 3px 0 0;background:var(--mt)}.traffic i+ i{background:var(--mc)}.navicon{display:inline-block;width:22px;color:var(--gold)}.connerror{display:block;color:#ff9e9e;overflow-wrap:anywhere;font-size:12px}
-
-/* Network Edition: illustrated gateway and layered command surfaces */
-body{background:radial-gradient(ellipse at 85% 8%,#270e14 0%,#09090c 52%);font-weight:600}header{min-height:170px;background-image:linear-gradient(90deg,#18090c 20%,#18090caa 43%,transparent 82%),url('/header-art.jpg');background-size:cover,auto 125%}header img{width:116px;box-shadow:0 0 28px #f3333350}nav{background:linear-gradient(180deg,#261016,#0b0b0f 70%)}nav button{border-color:#502c35}nav button.active{border-color:#ff4e57;box-shadow:inset 3px 0 #ffca76,0 0 18px #bd233d40}.panel{background:linear-gradient(145deg,#20151c,#121217 67%);box-shadow:0 5px 20px #0004,inset 0 1px #ffffff0b;position:relative}.status>.panel{border-top:2px solid #8a343d}.status>.panel:first-child{border-top-color:var(--mt)}.status>.panel:nth-child(2){border-top-color:var(--mc)}.metric{overflow:hidden;border-top:1px solid #b85c50}.metric::after{content:'◈';position:absolute;right:12px;bottom:4px;color:#e1a76a22;font-size:46px;pointer-events:none}.metric:first-child strong{color:var(--mt)}.metric:nth-child(2) strong{color:var(--mc)}.metric strong{font-size:34px}.network-hero{display:grid;grid-template-columns:minmax(90px,1fr) minmax(24px,1fr) minmax(90px,1fr) minmax(24px,1fr) minmax(90px,1fr);align-items:center;gap:7px;min-height:148px;padding:16px 20px;margin-bottom:13px;border:1px solid #68363b;border-radius:17px;background:linear-gradient(90deg,#0b1315e8,#190b10b8,#140f20e8),url('/network-art.jpg') center/cover;box-shadow:inset 0 0 35px #e72e1b12;overflow:hidden}.net-end,.net-core{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0}.net-end strong{font-size:17px}.net-end small{color:#d4c9cb;font-size:11px;overflow-wrap:anywhere}.net-chip{font-family:Orbitron, sans-serif;font-size:20px;display:grid;place-items:center;width:48px;height:48px;border:1px solid currentColor;border-radius:15px;background:#08090dbb;box-shadow:0 0 20px color-mix(in srgb,currentColor 18%,transparent)}.net-core img{width:82px;max-width:100%;border-radius:16px;box-shadow:0 0 22px #ed333e55}.net-core small{color:var(--gold);font-weight:800}.link-beam{height:5px;border-radius:8px;background:#5a444a;position:relative;opacity:.5;overflow:hidden}.link-beam.online{opacity:1;background:currentColor;box-shadow:0 0 12px currentColor}.mtbeam{color:var(--mt)}.mcbeam{color:var(--mc)}.link-beam i{display:none;position:absolute;width:30%;height:100%;background:#fff;border-radius:8px}.link-beam.moving i{display:block;animation:signal .8s linear infinite}@keyframes signal{from{left:-30%}to{left:100%}}.profile{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.profile label{width:100%}.profile input{min-width:130px;flex:1}.profile select{min-width:110px}.bubble{box-shadow:0 3px 9px #0002}.relay .logline{padding:11px 5px}.side-logo{opacity:.55;border-radius:22px}.primary{background:linear-gradient(145deg,#bc3440,#771923)}@media(max-width:800px){header img{width:76px}.network-hero{padding:10px 7px;gap:3px;min-height:112px;grid-template-columns:1fr 20px .8fr 20px 1fr}.net-end strong{font-size:13px}.net-chip{width:36px;height:36px;font-size:15px}.net-core img{width:58px}}
-
-/* Sentinel: high contrast state, photographic art, measured telemetry only */
-.status>.panel:first-child,.status>.panel:nth-child(2){background:linear-gradient(90deg,#14151a 45%,#14151ac9),url('/network-art.jpg') right center/cover}.status>.panel h2{position:relative}.bridge-command{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.bridge-command #bridge{font-size:22px;font-weight:800;display:block;flex:1 1 100%;letter-spacing:.7px}.bridge-command .active-state{color:var(--mt);text-shadow:0 0 15px #62f5a455}.bridge-command .paused-state{color:var(--gold)}.bridge-command .offline-state{color:var(--red)}.bridge-command #toggle{width:100%;min-height:48px}.bridge-command #toggle:not(:disabled){border-color:currentColor}.bridge-command .active-state+button{color:var(--mt);background:#123322}.bridge-command .paused-state+button{color:var(--gold);background:#392717}.rfdeck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:13px}.rfcard{position:relative;overflow:hidden;padding:16px 20px;border-radius:16px;border:1px solid #553943;background:linear-gradient(90deg,#111219 12%,#111219e0 64%,#1112199c),url('/network-art.jpg') center/cover}.rfcard::after{content:'';position:absolute;right:12px;top:12px;width:68px;height:68px;background:url('/nexus-logo.png') center/contain no-repeat;opacity:.16;pointer-events:none}.rfcard strong{display:block;font-size:25px;font-weight:800}.rfvalues{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rftrack{height:5px;background:#42363e;border-radius:10px;overflow:hidden;margin:6px 0 10px}.rftrack i{display:block;height:100%;width:0;background:currentColor;border-radius:10px;transition:width .4s}.rfcard small{display:block;color:#b9b3bc}.rfcard h2{color:inherit}.net-core img{width:100px}.network-hero{min-height:165px;background-image:linear-gradient(90deg,#0b1315bb,#190b1088,#140f20bb),url('/network-art.jpg')}.net-end .net-chip{box-shadow:0 0 30px color-mix(in srgb,currentColor 30%,transparent)}@media(max-width:700px){.rfdeck{grid-template-columns:1fr}} 
-
-/* Darkwatch Edition — background only, strong functional contrast. */
-:root{--red:#ff5261;--gold:#d9b275;--line:#49232b}
-body{background:radial-gradient(ellipse at 80% 0%,#21080d,#08080a 55%);isolation:isolate}
-#pageRain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-header{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(90deg,#15070a 12%,#15070ac9 38%,#12060920 85%),url('/header-art.jpg');border-bottom:1px solid #a52b3b}
-#headerRain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-header>img,header>div{position:relative;z-index:1}header img{box-shadow:0 0 28px #d91e394d;border:1px solid #83232d}
-h1{background:linear-gradient(180deg,#ffe7e7 0%,#ff717b 42%,#dc263e 78%,#9b1627);background-clip:text;color:transparent;filter:drop-shadow(0 0 9px #e5264566)}
-header small{color:#e0c9cc}nav{background:linear-gradient(180deg,#19090ee8,#08080be8 75%)}nav button.active{box-shadow:inset 3px 0 #ff4b5c,0 0 18px #bd233d40}.navicon{color:#ec6270}.side-logo{opacity:.86;max-width:132px;filter:drop-shadow(0 0 13px #bd233d55)}
-.panel{background:linear-gradient(145deg,#1b1015,#101013 68%);border-color:#49232b}.metric::after{color:#f1465424}.network-hero{border-color:#8a2b37;background-image:linear-gradient(90deg,#0b1315bb,#26090f88,#140f20bb),url('/network-art.jpg')}.net-core img{box-shadow:0 0 28px #ed263e77}.net-core small{color:#e6c9ce}.rfcard::after{opacity:0}.notice{color:#f4b4bb}.bridge-command .paused-state{color:#e9b65a}.bridge-command .paused-state+button{color:#f4d095;background:#362719}.dot.wait{background:#e9b65a}
 .appearance-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}.appearance-head img{width:72px;border-radius:15px;box-shadow:0 0 20px #e0224144}.appearance-head h2{font-size:20px;margin:0 0 4px}.appearance-head p{margin:0}.rain-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:15px 0}.rain-presets button{text-align:left;padding:12px;min-height:92px;background:#160d12}.rain-presets button[aria-pressed=true]{border-color:#ff5261;background:#3a111c;box-shadow:inset 0 0 18px #c7223426}.rain-presets small{display:block;margin-top:5px;font-weight:600;color:#c9b8bd}.rain-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:16px;margin:18px 0}.rain-controls label{margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}.rain-controls input[type=range]{width:100%;padding:0;accent-color:#ff5261}.rain-switches{display:flex;flex-wrap:wrap;gap:12px 28px}.rain-switches label{display:flex;align-items:center;gap:8px}.rain-switches input{accent-color:#f54b5a}.rain-status{font-size:13px;color:#d7bdc2;margin:12px 0}.rain-preview{height:120px;border-radius:12px;border:1px solid #63303a;background:#080609;position:relative;overflow:hidden;display:grid;place-items:center}.rain-preview canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.rain-preview strong{z-index:1;position:relative;color:#f1c5cb;text-shadow:0 0 12px #050306;font-family:Orbitron, sans-serif;letter-spacing:1px;background:#09060bb0;padding:8px 14px;border-radius:8px}
-@media(max-width:800px){.appearance-head img{width:54px}header img{width:76px}.net-core img{width:60px}}
-
-
-/* Logo-led headers; reuse the original full-color artwork, not glyphs. */
-.brand-masthead .masthead-emblem{width:clamp(90px,9vw,142px);height:auto;flex:none;border-radius:22%;box-shadow:0 0 24px #d91e394f,0 0 4px #ff5363}
-.brand-masthead>div{min-width:0}.brand-heading{display:flex;align-items:center;gap:10px;line-height:1.35;min-height:34px}.brand-heading .heading-emblem{width:34px;height:34px;object-fit:contain;flex:none;border-radius:8px;box-shadow:0 0 9px #d91e3938}.brand-heading span{min-width:0;overflow-wrap:anywhere}.appearance-head img{border:1px solid #83232d}
-@media(max-width:800px){.brand-masthead .masthead-emblem{width:76px}.brand-heading .heading-emblem{width:29px;height:29px}.brand-heading{gap:8px}}
-
-/* Rain visibility: explicit stacking, transparent command surfaces only while rain runs. */
-#pageRain{z-index:0} .shell{position:relative;z-index:1} header{z-index:1} #headerRain{z-index:0} header>img,header>div{z-index:1}
-body.rain-visible nav{background:linear-gradient(180deg,#19090eb8,#08080bb8 75%)}
-body.rain-visible .panel{background:linear-gradient(145deg,#1b1015d9,#101013d1 68%)}
-body.rain-visible .status>.panel:first-child,body.rain-visible .status>.panel:nth-child(2){background:linear-gradient(145deg,#1b1015d9,#101013d1 68%)}
-body.rain-visible .network-hero,body.rain-visible .rfcard{background-blend-mode:normal}
 /* Mesh Nexus startup. Native modal keeps dashboard controls out of the tab order. */
 #nxIntro{
   --size:min(33vh,53vw,324px);--hot:#ff3446;
@@ -89,9 +53,165 @@ body.rain-visible .network-hero,body.rain-visible .rfcard{background-blend-mode:
 @keyframes nxGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-height:430px){#nxIntro .edge{font-size:10px;inset:10px}#nxIntro .track{margin-top:3vh}#nxSkip{bottom:9px;right:10px}}
 @media(prefers-reduced-motion:reduce){#nxIntro[open],#nxIntro *,#nxIntro :before,#nxIntro :after{animation:none!important}#nxIntro .insignia:after{display:none}}
+
+#reviewBox{width:min(450px,92vw);padding:24px;border:1px solid #96414b;border-radius:18px;background:linear-gradient(135deg,#2c151d,#100d13 65%);color:#f8f4f6;box-shadow:0 18px 65px #000a}
+#reviewBox::backdrop{background:#080609ce;backdrop-filter:blur(4px)}
+#reviewMode,#manualBox b{font-size:11px;letter-spacing:1.4px;color:var(--gold)}
+#reviewHeading{font:700 23px Jakarta,sans-serif;color:#fff;margin:8px 0 20px;letter-spacing:0}
+#reviewRoutes>div,.sendInfo,.reviewActions,.sendRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#reviewRoutes>div{border-top:1px solid var(--line);padding:10px 0}
+#reviewText{background:#09090e;border:1px solid var(--line);border-radius:9px;padding:14px;overflow-wrap:anywhere;white-space:pre-wrap;margin:10px 0}
+#reviewNote,.sendInfo{color:#d4c4ca;font-size:13px;line-height:1.6}
+.reviewActions{justify-content:flex-end;margin-top:20px}
+#reviewBox button{min-width:96px}
+#compose>*{min-width:0;max-width:100%}
+#compose #message{min-width:min(180px,100%)}
+.sendInfo{margin-top:8px;font-size:12px}
+#sendNotice{color:var(--gold);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#sendNotice:not(:empty),#simcontrols{margin-top:10px}
+#manualBox{margin-top:12px;border-top:1px solid var(--line)}
+#receipts{margin-top:6px;max-height:155px;overflow:auto}
+.sendRow{background:#100e14;border:1px solid #452831;border-radius:8px;padding:9px 12px;margin-bottom:4px;font-size:12px}
+.sendRow small{font:12px monospace;color:#d5c9d0;margin-right:auto}
+.sendRow .warn{color:#ffba76}
+#compose :focus-visible,#reviewBox :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:600px){#compose #message{order:-1;flex:1 1 100%}#compose select{flex:1}#reviewBox{padding:16px}.sendRow small{width:100%}}
+:root{color-scheme:dark;--red:#ff5063;--line:#39252e;--gold:#ffcc87;--mt:#5ce7ae;--mc:#c09aff;--muted:#b5aab6;--ui-size:15px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#250d17,transparent 60%),#09090e;color:#f6f1f4;font:550 var(--ui-size)/1.5 Jakarta,system-ui,sans-serif}
+[hidden],.hidden{display:none!important}
+#pageRain,#headerRain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#headerRain{position:absolute}
+.shell,header,.mast{position:relative}
+header{overflow:hidden;background:linear-gradient(95deg,#16080ec9 28%,#14070c47 55%,#22081010 77%,#10080ebe 96%),url('/header-art.jpg') right 44%/auto 230% no-repeat,#16080e;border-bottom:1px solid #962b39}
+.shell,.mast{width:min(100%,1770px);margin:auto;padding:0 clamp(14px,2vw,34px)}
+.mast{display:flex;align-items:center;gap:18px;min-height:98px}
+.mast img{width:72px;border-radius:17px;box-shadow:0 0 22px #ff2a4240}
+.eyebrow,.session,.product small,h3,.pill,.sendRow small,.bubble time,.metric span,.logline time,.changes time{font:650 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.7px}
+.eyebrow{font:750 10px Orbitron;letter-spacing:2.1px;color:#ffced4}
+h1{font:850 clamp(21px,2.4vw,37px) Orbitron;margin:2px 0 0;letter-spacing:1.5px;color:#ff7985;background:linear-gradient(#ffd6d9,#ff6979 53%,#f72c47);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 10px #fa244855)}
+.product{border-left:1px solid #963442;padding-left:22px;margin-left:6px;font-weight:750;font-size:17px}
+.product small{display:block;color:#d8b5bd}
+.session{margin-left:auto;text-align:right}
+.session time{display:block;font-size:13px;margin-top:5px;text-shadow:0 1px 4px black}
+nav,.line,.filters,h2,.detail,.legend,.pulse,.actions{display:flex;align-items:center;gap:10px}
+nav{gap:clamp(8px,2.4vw,46px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+button,select,input{font:inherit;color:inherit;border:1px solid #4e3845;border-radius:8px;min-height:39px;padding:8px 13px;max-width:100%;background:#1b171e;accent-color:var(--red)}
+button,select{cursor:pointer;font-size:.9em;font-weight:700}
+input{background:#0d0c12;min-width:0}
+button:hover:not(:disabled),select:hover{background:#342029;border-color:#9d495c}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid #ffadba;outline-offset:2px}
+nav button,button.plain{background:none;border:none;color:var(--muted);display:flex;gap:8px;align-items:center;padding:0 3px;white-space:nowrap}
+nav button{height:51px;border-bottom:3px solid transparent;border-radius:0}
+nav button.active{color:#ff7685;border-color:var(--red);background:linear-gradient(transparent,#ff405513)}
+.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+h2{font-size:1.06em;letter-spacing:-.15px;line-height:1.3;margin:0;font-weight:780}
+h2 .icon{color:var(--red);width:20px;height:20px}
+h3{text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+main{padding:16px 0 36px}
+#notice:not(:empty){border-left:3px solid var(--red);padding:8px 12px;margin-bottom:10px;color:#ffc2c8;background:#421522}
+.links,.layout,.radiofields{display:grid;gap:14px;grid-template-columns:1fr 1fr 1.05fr}
+.panel,#metrics{border:1px solid var(--line);border-radius:14px;background:linear-gradient(125deg,#1b141bf5,#111116f5);padding:16px 19px;min-width:0;box-shadow:0 4px 16px #0002}
+.line{justify-content:space-between;flex-wrap:wrap}
+.mt{--accent:var(--mt)}.mc{--accent:var(--mc)}
+.link{border-top:2px solid var(--accent);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 7%,#121117),#131118eb 78%)}
+.link h2,.link h2 .icon,.mt h2,.mc h2,.mt h2 .icon,.mc h2 .icon,.legend span,.tone,.logline.mt,.logline.mc{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;color:var(--gold);background:#302119;border:1px solid #e9b46533;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
+.pill.good{background:#10312a;color:#75efbf;border-color:#245947}
+.pill.bad{color:#ff8691;background:#391520;border-color:#71333a}
+.config{font:500 .88em/1.5 ui-monospace,monospace;display:block;color:#e7dae1;margin:10px 0;overflow-wrap:anywhere}
+.detail,small,.muted,.sendInfo,#rfAge,dt,.changes,.bubble time,.hint,#empty,.txnote,#nodeEmpty{color:var(--muted);font-size:.82em}
+.activity{display:inline-flex;gap:6px}
+.activity span{padding:1px 7px;border:1px solid #ffffff1f;border-radius:5px;font:600 11px/1.5 monospace}
+.activity .lit{color:#101217;background:var(--accent)}
+.control{border-top:2px solid var(--red);padding-bottom:12px}
+.control button.plain{font-size:.8em;min-height:28px;color:#edafb7}
+.control .config{margin:6px 0}
+#toggle,.primary{background:#b82239;color:white;border-color:#dc4256;min-height:34px}
+#toggle{width:100%;padding:5px}
+#toggle.active{background:#193329;color:var(--mt);border-color:#3c966f}
+#toggle:hover:not(:disabled),.primary:hover:not(:disabled){filter:brightness(1.18)}
+#metrics{margin:13px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:12px 0}
+.metric{text-align:center;display:flex;gap:13px;align-items:center;justify-content:center;padding:0 6px}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric span{text-transform:uppercase;color:#beb4bf;letter-spacing:.6px}
+.metric strong{font:750 21px/1.4 Orbitron;color:var(--accent,#fff)}
+.layout{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)}
+.panelTitle{min-height:33px;margin-bottom:12px}.panelTitle select,.panelTitle button{min-height:31px;padding:4px 9px;font-size:.81em}
+#chatpanel,.signals{display:flex;flex-direction:column}
+.chat{height:clamp(210px,27vh,440px);flex:1 1 auto;overflow:auto;scrollbar-width:thin}
+#chat .chat{height:45vh}
+#empty{display:flex;text-align:center;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;padding:15px;border-radius:11px;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 34px),#09090e80}
+#empty .icon{height:30px;width:30px;color:#f36e81;margin-bottom:5px}
+#empty strong{font-size:1.16em;color:#eee6ec}
+.bubble{max-width:91%;width:fit-content;overflow-wrap:anywhere;border-radius:3px 12px 12px 3px;margin:0 10px 9px 0;background:color-mix(in srgb,var(--accent) 5%,#131118);border-left:3px solid var(--accent);padding:9px 14px}
+.bubble.tx{margin-left:auto;border-left:none;border-right:3px solid var(--accent);border-radius:12px 3px 3px 12px}
+.bubble b{font:700 12px monospace;color:var(--accent);margin-right:15px}
+.bubble time,.txnote{font-size:11px}
+.compose{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}.compose input{flex:1}
+.sendInfo{font-size:11px}
+#simcontrols{display:flex;gap:8px}#simcontrols button{flex:1;font-size:.81em;min-height:32px;padding:5px}
+#injectMT{color:var(--mt);border-color:#285144}#injectMC{color:var(--mc);border-color:#48335f}
+.plot{flex:1;display:flex;flex-direction:column;margin:1px 0 10px}
+.plot strong{font-size:.88em}
+.legend,#rfAge,#trafficKey{font:600 12px/1.5 ui-monospace,monospace;flex-wrap:wrap}
+.trace{position:relative;flex:1;min-height:113px;margin:4px 0}
+.trace svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trace .emptyChart{position:absolute;inset:35% 0 auto 32px;text-align:center;background:#151319ed;color:var(--muted);font-size:12px;padding:4px}
+#rfAge{border-top:1px solid var(--line);padding-top:9px;font-size:11px;color:var(--muted)}
+.lower,#diagnostics .layout{margin-top:14px}
+#diagnostics .layout,.radiofields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.log,.scroll{overflow:auto;scrollbar-width:thin}
+.log{max-height:50vh;margin-top:9px}
+#relaylog{height:105px}
+.logline{padding:6px 0;overflow-wrap:anywhere;font:12px/1.55 monospace;border-bottom:1px solid #ffffff0d;color:#d7cfda}
+.logline time{color:var(--muted);margin-right:10px}
+.traffic{height:67px;display:flex;gap:4px;align-items:end;margin:13px 0 8px;border-bottom:1px solid var(--line);background:linear-gradient(transparent 49%,#ffffff11 50%,transparent 51%)}
+.traffic>div{display:flex;align-items:end;justify-content:center;height:100%;flex:1;gap:2px}
+.traffic i{width:32%;background:var(--mt);border-radius:3px 3px 0 0}.traffic i+i{background:var(--mc)}
+.guide{background:#0c0c12;border-radius:8px;padding:13px 15px;margin:16px 0;font-size:.93em;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0}
+dd,dt{margin:0;border-bottom:1px solid var(--line);padding:8px 0;align-self:stretch;overflow-wrap:anywhere}
+dd{text-align:right;font:13px/1.55 monospace}
+.changes{max-height:180px;overflow:auto}.changes time{margin-right:14px}
+table{width:100%;white-space:nowrap;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+td:nth-child(2){white-space:normal;min-width:135px;overflow-wrap:anywhere}
+#nodeEmpty{padding:10px}
+label{display:block;margin:10px 0 5px}
+#settings input:not([type=checkbox]){width:100%}
+.radiofields{margin:12px 0 18px}
+.heading-emblem{width:30px;border-radius:7px}
+#historylog{min-height:150px}
+#appearance input[type=range]{max-width:100%}
+#appearance .appearance-head{margin-top:20px}
+@media(max-width:1040px){
+ .mast{min-height:84px}.mast img{width:57px}.product{font-size:14px}.panel{padding:13px}
+ .links{gap:10px}.layout{gap:10px}.link .pill{font-size:10px}.metric{gap:5px;flex-direction:column}.metric span{font-size:10px}
+ .panelTitle{gap:5px}.filters{gap:3px}
+}
+@media(max-width:840px){
+ .layout,.radiofields,#diagnostics .layout{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.control{grid-column:1/-1}
+ .product{display:none}nav{gap:18px}nav button{font-size:13px;height:44px}.chat{height:260px}
+ .mast{gap:10px}.mast img{width:51px}.mast{min-height:74px}.eyebrow{font-size:8px}h1{font-size:20px}
+ .link .line{gap:5px}.link .config{font-size:12px}.detail{font-size:11px}#metrics{padding:8px 0}
+}
+@media(max-width:550px){
+ .shell,.mast{padding:0 10px}.links{gap:7px}.link{padding:9px}.link h2{font-size:14px}.link h2 svg{display:none}
+ .session .pill{font-size:9px}.session time{font-size:11px}.link .pill{font-size:9px}
+ .metric span{font-size:9px;letter-spacing:0}.metric strong{font-size:16px}.metric{gap:1px;padding:0 2px}
+ .panelTitle select{max-width:117px}.mast img{width:43px}.mast{gap:7px}.mast h1{font-size:17px}.eyebrow{letter-spacing:1.1px}
+ .config{margin:6px 0}.link .detail{flex-direction:column;align-items:start}.link .config{font-size:11px}
+}
+
+.legend span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;vertical-align:1px;margin-right:5px}
+.legend .mc:before{border-radius:0;transform:rotate(45deg)}
+#sample[aria-pressed=true]{color:var(--gold);border-color:#996b40}
+@media(max-width:500px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{gap:0}#metrics .metric span{font-size:8px}#metrics .metric strong{font-size:14px}.line.detail{align-items:start}}
 </style></head><body><dialog id="nxIntro" aria-label="Mesh Nexus startup">
   <canvas class="field" aria-hidden="true"></canvas>
-  <div class="edge"><b>COMMAND CENTER</b><span>V0.4.5</span></div>
+  <div class="edge"><b>COMMAND CENTER</b><span>V1.0.0-rc.1</span></div>
   <div class="unit" aria-hidden="true">
     <div class="seal">
       <svg class="wires" viewBox="0 0 1600 300" preserveAspectRatio="none">
@@ -172,7 +292,60 @@ body.rain-visible .network-hero,body.rain-visible .rfcard{background-blend-mode:
   if(allowed)play();
 })();
 </script>
-<canvas id="pageRain" aria-hidden="true"></canvas><header class="brand-masthead"><canvas id="headerRain" aria-hidden="true"></canvas><img class="masthead-emblem" src="/nexus-logo.png" alt="Nexus emblem"><div><small>ANUBIS DARKWATCH // OFF-GRID SYSTEMS</small><h1>MESH NEXUS</h1><small>COMMAND CENTER // v0.4.5 · Darkwatch Edition</small></div></header><div class="shell"><nav id="nav"><button data-page="dashboard" class="active"><span class="navicon" aria-hidden="true">⌂</span>Dashboard</button><button data-page="chat"><span class="navicon" aria-hidden="true">▤</span>Unified Chat</button><button data-page="radios"><span class="navicon" aria-hidden="true">◉</span>Radios / Channels</button><button data-page="nodes"><span class="navicon" aria-hidden="true">◆</span>Nodes</button><button data-page="history"><span class="navicon" aria-hidden="true">◷</span>History</button><button data-page="diagnostics"><span class="navicon" aria-hidden="true">▥</span>Diagnostics</button><button data-page="appearance"><span class="navicon" aria-hidden="true">✦</span>Appearance</button><img class="side-logo" src="/nexus-logo.png" alt=""></nav><main><div id="notice" class="notice" role="status"></div><div class="status"><div class="panel"><h2 class="mt">MESHTASTIC</h2><div id="mtstatus"></div><small id="mtcfg"></small><div><button type="button" id="mtreconnect" title="Pause forwarding before reconnecting">Reconnect</button></div></div><div class="panel"><h2 class="mc">MESHCORE</h2><div id="mcstatus"></div><small id="mccfg"></small><div><button type="button" id="mcreconnect" title="Pause forwarding before reconnecting">Reconnect</button></div></div><div class="panel"><h2 class="brand-heading"><img src="/nexus-logo.png" alt="" aria-hidden="true" class="heading-emblem"><span>BRIDGE CONTROL</span></h2><div class="bridge-command"><span id="bridge" role="status">Connecting…</span><button id="toggle" disabled>Enable forwarding</button></div></div></div><div class="metrics" id="metrics"></div><section id="dashboard" class="page"><div class="network-hero"><div class="net-end mt"><span class="net-chip">MT</span><strong>Meshtastic</strong><small id="mtlink">Connecting</small></div><div id="flowmt" class="link-beam mtbeam"><i></i></div><div class="net-core"><img src="/nexus-logo.png" alt="Nexus"><small id="netstate">Bridge paused</small></div><div id="flowmc" class="link-beam mcbeam"><i></i></div><div class="net-end mc"><span class="net-chip">MC</span><strong>MeshCore</strong><small id="mclink">Connecting</small></div></div><div class="rfdeck"><div class="rfcard mt"><h2>MESHTASTIC · LAST RECEIVED SIGNAL</h2><div class="rfvalues"><div><small>RSSI</small><strong id="mtrssi">—</strong><div class="rftrack"><i id="mtrssibar"></i></div></div><div><small>SNR</small><strong id="mtsnr">—</strong><div class="rftrack"><i id="mtsnrbar"></i></div></div></div><small id="mtrftime">Waiting for reported RF data</small></div><div class="rfcard mc"><h2>MESHCORE · LAST RECEIVED SIGNAL</h2><div class="rfvalues"><div><small>RSSI</small><strong id="mcrssi">—</strong><div class="rftrack"><i id="mcrssibar"></i></div></div><div><small>SNR</small><strong id="mcsnr">—</strong><div class="rftrack"><i id="mcsnrbar"></i></div></div></div><small id="mcrftime">Waiting for reported RF data</small></div></div><div class="layout"><div class="panel" id="chatpanel"><h2 class="brand-heading"><img src="/nexus-logo.png" alt="" aria-hidden="true" class="heading-emblem"><span>UNIFIED CHAT // LIVE MESH</span></h2><div id="chatlog" class="chat"></div><form class="compose" id="compose"><select id="dest"><option value="both">Both</option><option value="MT">Meshtastic</option><option value="MC">MeshCore</option></select><input id="message" placeholder="Message (120 UTF-8 bytes)" required><button class="primary">Send</button></form><small id="bytes">0 / 120 bytes</small><div id="simcontrols" class="hidden"><button id="injectMT">Simulate MT RX</button> <button id="injectMC">Simulate MC RX</button></div></div><div class="stack"><div class="panel"><h2>CHANNEL MAPPING</h2><div id="mapping"></div><button data-go="radios">Edit mapping</button></div><div class="panel"><h2>OBSERVED SENDERS</h2><div id="shortnodes"></div><button data-go="nodes">Open directory</button></div><div class="panel"><h2>DIAGNOSTICS</h2><div id="shortdiag"></div><small>Traffic · last 60 seconds (RX + TX)</small><div id="traffic" class="traffic" role="img" aria-label="Message activity"></div><small><span class="mt">MT</span> / <span class="mc">MC</span></small><button data-go="diagnostics">Details</button></div></div><div class="panel relay"><h2>LIVE RELAY LOG</h2><div id="relaylog" class="log"></div></div></div></section><section id="chat" class="page hidden"></section><section id="radios" class="page hidden"><div class="panel wide"><h2 class="brand-heading"><img src="/nexus-logo.png" alt="" aria-hidden="true" class="heading-emblem"><span>RADIO PORTS / CHANNEL MAPPING</span></h2><p>These settings select gateway ports and channel indices, not radio RF presets or encryption keys. Configure those in the native clients. Pause forwarding before saving; restart Nexus to apply.</p><form id="settings"><div class="radiofields"><div class="panel"><h2 class="mt">Meshtastic</h2><label for="mtmode">Connection type</label><select id="mtmode"><option value="usb">USB serial</option><option value="ble">Bluetooth LE</option><option value="tcp">Wi-Fi / Ethernet (TCP)</option></select><div id="mtusb"><label for="mtport">COM port</label><input id="mtport"></div><div id="mtble" class="hidden"><label for="mtaddr">BLE address</label><input id="mtaddr" placeholder="AA:BB:CC:DD:EE:FF"></div><div id="mttcp" class="hidden"><label for="mthost">Radio IP / hostname</label><input id="mthost" placeholder="radio.local"><label for="mttcpport">TCP port</label><input id="mttcpport" type="number" min="1" max="65535" value="4403"></div><label for="mtch">Channel (0–7)</label><input id="mtch" type="number" min="0" max="7" required></div><div class="panel"><h2 class="mc">MeshCore</h2><label for="mcmode">Connection type</label><select id="mcmode"><option value="usb">USB serial</option><option value="ble">Bluetooth LE</option><option value="tcp">Wi-Fi / Ethernet (TCP)</option></select><div id="mcusb"><label for="mcport">COM port</label><input id="mcport"></div><div id="mcble" class="hidden"><label for="mcaddr">BLE address</label><input id="mcaddr" placeholder="AA:BB:CC:DD:EE:FF"></div><div id="mctcp" class="hidden"><label for="mchost">Radio IP / hostname</label><input id="mchost" placeholder="radio.local"><label for="mctcpport">TCP port</label><input id="mctcpport" type="number" min="1" max="65535" value="5000"></div><label for="mcch">Channel (0–7)</label><input id="mcch" type="number" min="0" max="7" required></div></div><p><button type="button" id="scan">Scan nearby Bluetooth devices</button></p><div id="scanresults" aria-live="polite"></div><p class="muted">Pair radios in Windows Bluetooth settings if prompted. Scan lists nearby BLE devices, not verified mesh radios. Select only your own devices.</p><p class="muted">TCP requires compatible radio firmware and an IP address on a trusted LAN. Do not expose companion ports to the internet. ESP32 Meshtastic Wi-Fi disables BLE.</p><div class="profile"><label for="profileName">Local connection profile</label><input id="profileName" placeholder="Home gateway"><button type="button" id="saveProfile">Store profile</button><select id="profiles" aria-label="Saved profiles"></select><button type="button" id="loadProfile">Load profile</button><button type="button" id="removeProfile">Delete profile</button></div><p><button class="primary">Save for next restart</button></p></form><small>Only bridge opt-in channels. Text is decrypted at this gateway.</small></div></section><section id="nodes" class="page hidden"><div class="panel"><h2 class="brand-heading"><img src="/nexus-logo.png" alt="" aria-hidden="true" class="heading-emblem"><span>OBSERVED SENDERS // THIS SESSION</span></h2><p class="muted">Derived from incoming channel messages, not a complete radio contact list.</p><table><thead><tr><th>Network</th><th>Sender</th><th>Channel</th><th>Last heard</th></tr></thead><tbody id="nodetable"></tbody></table></div></section><section id="history" class="page hidden"><div class="panel"><h2 class="brand-heading"><img src="/nexus-logo.png" alt="" aria-hidden="true" class="heading-emblem"><span>LOCAL MESSAGE HISTORY // LAST 500</span></h2><p class="muted">Plaintext SQLite archive. Simulator history is temporary. TX means submitted, not delivered.</p><button id="refreshHistory">Refresh</button> <button id="exportHistory">Export CSV</button><div id="historylog" class="log"></div></div></section><section id="diagnostics" class="page hidden"><div class="panel"><h2 class="brand-heading"><img src="/nexus-logo.png" alt="" aria-hidden="true" class="heading-emblem"><span>GATEWAY DIAGNOSTICS</span></h2><div id="diag"></div><button id="exportDiag">Download diagnostic report</button><p class="muted">Report omits chat history, addresses and keys. Run Bluetooth Diagnostics.bat separately for Windows adapter information.</p><label for="fontsize">Interface text size</label><select id="fontsize"><option value="14">Compact</option><option value="15">Default</option><option value="17">Large</option><option value="19">Extra large</option></select><p><label><input type="checkbox" id="sound"> Incoming message sound</label></p><p>RF values are last received samples, when exposed by the radio API. Missing values are not estimated. A connected radio does not guarantee RF delivery. Full configuration readback is not included.</p></div></section><section id="appearance" class="page hidden"><div class="panel wide"><div class="appearance-head"><img src="/nexus-logo.png" alt="Darkwatch Nexus emblem"><div><h2>DARKWATCH APPEARANCE</h2><p class="muted">Ancient symbols. Modern signals. Beyond the grid.</p></div></div><p>Customize the background glyph rain. Changes apply immediately and are saved in this browser.</p><div class="rain-preview"><canvas id="previewRain" aria-hidden="true"></canvas><strong>𓂀 DARKWATCH // LIVE PREVIEW</strong></div><div class="rain-presets" role="group" aria-label="Glyph rain mode"><button type="button" data-rain="off" aria-pressed="false">Off<small>Clean interface</small></button><button type="button" data-rain="subtle" aria-pressed="false">Subtle<small>Dark crimson · default</small></button><button type="button" data-rain="standard" aria-pressed="false">Standard<small>Visible falling glyphs</small></button><button type="button" data-rain="darkwatch" aria-pressed="false">Darkwatch<small>Immersive scarlet rain</small></button></div><div class="rain-controls"><div><label for="rainSpeed">Speed <output id="rainSpeedOut"></output></label><input id="rainSpeed" type="range" min="20" max="160" step="5"></div><div><label for="rainDensity">Density <output id="rainDensityOut"></output></label><input id="rainDensity" type="range" min="10" max="100" step="5"></div><div><label for="rainBrightness">Brightness / opacity <output id="rainBrightnessOut"></output></label><input id="rainBrightness" type="range" min="5" max="65" step="5"></div></div><div class="rain-switches"><label><input type="checkbox" id="rainGold"> Occasional gold highlights</label><label><input type="checkbox" id="rainMotion"> Enable animation</label></div><p class="rain-status" id="rainStatus" role="status"></p><button type="button" id="rainReset">Reset appearance</button><div id="bootOptions"><label><input type="checkbox" id="nxAuto"> Show intro on startup</label><button type="button" id="nxReplay">Replay intro</button></div><p class="muted">Reduced-motion system preferences are respected. Animation stops in hidden tabs. Glyph imagery is bundled and needs no internet connection. Radio traffic and connection logic are unaffected.</p></div></section></main></div><script>
+
+<canvas id="pageRain" aria-hidden="true"></canvas>
+<header><canvas id="headerRain" aria-hidden="true"></canvas><div class="mast">
+ <img src="/nexus-logo.png" alt="Nexus"><div><div class="eyebrow">ANUBIS DARKWATCH</div><h1>MESH NEXUS</h1></div>
+ <div class="product">Command Center<small>v1.0.0-rc.1 &nbsp; / &nbsp; DARKWATCH EDITION</small></div>
+ <div class="session"><span class="pill" id="session">Connecting</span><time id="clock"></time></div>
+</div></header>
+<div class="shell"><nav id="nav" aria-label="Command center"><button data-page="dashboard" class="active" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Dashboard</button><button data-page="chat"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2z M8 9h8 M8 13h5"/></svg>Unified chat</button><button data-page="diagnostics"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Network health</button><button data-page="radios"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 9a2 2 0 1 0 .01 0 M7 6a7 7 0 0 0 0 10 M17 6a7 7 0 0 1 0 10 M4 3a11 11 0 0 0 0 16 M20 3a11 11 0 0 1 0 16 M12 13v9"/></svg>Radios</button><button data-page="nodes"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 2a3 3 0 1 0 .01 0 M5 15a3 3 0 1 0 .01 0 M19 15a3 3 0 1 0 .01 0 M12 8v3L5 15 M12 11l7 4"/></svg>Nodes</button><button data-page="history"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l4 2"/></svg>History</button><button data-page="appearance"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 3v5m0 4v9M12 3v11m0 4v3M19 3v3m0 4v11 M2 8h6v4H2z M9 14h6v4H9z M16 6h6v4h-6z"/></svg>Appearance</button></nav>
+<main><div id="notice" role="status"></div>
+<div class="links"><article class="panel link mt"><div class="line"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 9a2 2 0 1 0 .01 0 M7 6a7 7 0 0 0 0 10 M17 6a7 7 0 0 1 0 10 M4 3a11 11 0 0 0 0 16 M20 3a11 11 0 0 1 0 16 M12 13v9"/></svg>Meshtastic</h2><span id="mtstatus" class="pill">Waiting</span></div>
+ <div id="mtcfg" class="config"></div><div class="line detail"><span id="mttime"></span><span id="mtpulse"></span></div></article><article class="panel link mc"><div class="line"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 9a2 2 0 1 0 .01 0 M7 6a7 7 0 0 0 0 10 M17 6a7 7 0 0 1 0 10 M4 3a11 11 0 0 0 0 16 M20 3a11 11 0 0 1 0 16 M12 13v9"/></svg>MeshCore</h2><span id="mcstatus" class="pill">Waiting</span></div>
+ <div id="mccfg" class="config"></div><div class="line detail"><span id="mctime"></span><span id="mcpulse"></span></div></article>
+<article class="panel control"><div class="line"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>Bridge</h2><span id="bridge" class="pill"></span></div>
+<div class="line"><span id="mapping" class="config"></span><button class="plain" data-go="radios">Edit mapping</button></div><button id="toggle" disabled>Enable forwarding</button></article></div>
+<div id="metrics"></div>
+<section id="dashboard" class="page">
+<div class="layout">
+<div class="panel" id="chatpanel"><div class="line panelTitle"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2z M8 9h8 M8 13h5"/></svg>Unified chat</h2><div class="filters"><select id="chatFilter" aria-label="Chat network"><option value="">All networks</option><option value="MT">Meshtastic</option><option value="MC">MeshCore</option></select><button data-go="chat" id="expandChat" class="plain" aria-label="Expand chat"><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M14 3h7v7M21 3l-8 8M3 14v7h7m-7 0 8-8"/></svg></button></div></div>
+<div id="chatlog" class="chat"></div>
+<form class="compose" id="compose">
+<select id="dest" aria-label="Destination" required><option value="">Destination…</option><option value="MT">Meshtastic</option><option value="MC">MeshCore</option><option value="both">Both networks</option></select>
+<input id="message" aria-label="Message" placeholder="Write a message" required>
+<button class="primary" id="reviewSend" disabled>Review send</button></form>
+<div class="sendInfo"><small id="bytes">0 / 120 bytes</small><span id="sendMode"></span></div>
+<div id="sendNotice" role="status"></div>
+<section id="manualBox" hidden><div class="sendInfo"><b>RECENT SENDS</b><span id="sendHelp"></span></div>
+<div id="receipts" aria-live="polite"></div></section>
+<dialog id="reviewBox" aria-labelledby="reviewHeading">
+<div id="reviewMode"></div><h2 id="reviewHeading">Review message</h2>
+<div id="reviewRoutes"></div><div id="reviewText" dir="auto"></div>
+<p id="reviewNote"></p><div class="reviewActions">
+<button type="button" id="editSend" autofocus>Cancel</button>
+<button type="button" class="primary" id="confirmSend">Confirm send</button></div>
+</dialog><div id="simcontrols" class="hidden"><button id="injectMT">Simulate MT RX</button> <button id="injectMC">Simulate MC RX</button></div></div>
+<article class="panel signals"><div class="line panelTitle"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V3"/></svg>Signal history</h2><div class="filters"><button id="sample" hidden>Sample charts</button><select id="window" aria-label="Chart time span"><option value="300">Last 5 min</option><option value="60">Last minute</option></select></div></div>
+<div class="plot"><div class="line"><strong>RSSI <small>dBm</small></strong><div class="legend" id="rssilegend"></div></div>
+ <div class="trace" id="rssiplot"></div></div><div class="plot"><div class="line"><strong>SNR <small>dB</small></strong><div class="legend" id="snrlegend"></div></div>
+ <div class="trace" id="snrplot"></div></div>
+<div class="line" id="rfAge"></div>
+</article></div>
+<div class="layout lower"><article class="panel"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M3 5l6 6-6 6m9 1h9"/></svg>Relay log</h2><div id="relaylog" class="log"></div></article>
+<article class="panel"><div class="line"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Message activity</h2><small>RX + TX · 60 s</small></div><div class="traffic" id="traffic"></div><div class="line" id="trafficKey"></div></article></div>
+</section><section id="chat" class="page hidden"></section>
+<section id="radios" class="page hidden"><div class="panel wide"><h2 class="brand-heading"><img src="/nexus-logo.png" alt="" aria-hidden="true" class="heading-emblem"><span>RADIO PORTS / CHANNEL MAPPING</span></h2><p>These settings select gateway ports and channel indices, not radio RF presets or encryption keys. Configure those in the native clients. Pause forwarding before saving; restart Nexus to apply.</p><form id="settings"><div class="radiofields"><div class="panel"><h2 class="mt">Meshtastic</h2><label for="mtmode">Connection type</label><select id="mtmode"><option value="usb">USB serial</option><option value="ble">Bluetooth LE</option><option value="tcp">Wi-Fi / Ethernet (TCP)</option></select><div id="mtusb"><label for="mtport">USB serial port</label><input id="mtport" spellcheck="false" autocapitalize="none"></div><div id="mtble" class="hidden"><label for="mtaddr">BLE address</label><input id="mtaddr" placeholder="AA:BB:CC:DD:EE:FF"></div><div id="mttcp" class="hidden"><label for="mthost">Radio IP / hostname</label><input id="mthost" placeholder="radio.local"><label for="mttcpport">TCP port</label><input id="mttcpport" type="number" min="1" max="65535" value="4403"></div><label for="mtch">Channel (0–7)</label><input id="mtch" type="number" min="0" max="7" required></div><div class="panel"><h2 class="mc">MeshCore</h2><label for="mcmode">Connection type</label><select id="mcmode"><option value="usb">USB serial</option><option value="ble">Bluetooth LE</option><option value="tcp">Wi-Fi / Ethernet (TCP)</option></select><div id="mcusb"><label for="mcport">USB serial port</label><input id="mcport" spellcheck="false" autocapitalize="none"></div><div id="mcble" class="hidden"><label for="mcaddr">BLE address</label><input id="mcaddr" placeholder="AA:BB:CC:DD:EE:FF"></div><div id="mctcp" class="hidden"><label for="mchost">Radio IP / hostname</label><input id="mchost" placeholder="radio.local"><label for="mctcpport">TCP port</label><input id="mctcpport" type="number" min="1" max="65535" value="5000"></div><label for="mcch">Channel (0–7)</label><input id="mcch" type="number" min="0" max="7" required></div></div><p><button type="button" id="scan">Scan nearby Bluetooth devices</button></p><div id="scanresults" aria-live="polite"></div><p class="muted">Use USB for this release candidate. Bluetooth discovery is experimental. Scan lists nearby BLE devices, not verified mesh radios. Select only your own devices.</p><p class="muted">TCP requires compatible radio firmware and an IP address on a trusted LAN. Do not expose companion ports to the internet. ESP32 Meshtastic Wi-Fi disables BLE.</p><div class="profile"><label for="profileName">Local connection profile</label><input id="profileName" placeholder="Home gateway"><button type="button" id="saveProfile">Store profile</button><select id="profiles" aria-label="Saved profiles"></select><button type="button" id="loadProfile">Load profile</button><button type="button" id="removeProfile">Delete profile</button></div><p><button class="primary">Save for next restart</button></p></form><small>Only bridge opt-in channels. Text is decrypted at this gateway.</small></div></section>
+<section id="nodes" class="page hidden"><article class="panel"><div class="line"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 2a3 3 0 1 0 .01 0 M5 15a3 3 0 1 0 .01 0 M19 15a3 3 0 1 0 .01 0 M12 8v3L5 15 M12 11l7 4"/></svg>Observed senders</h2><input id="find" placeholder="Filter senders" aria-label="Filter senders"></div>
+<p class="muted">Incoming channel messages this session, grouped by network, displayed name and channel. Shared names can represent more than one radio.</p>
+<div class="scroll"><table><thead><tr><th>Network</th><th>Sender</th><th>Channel</th><th>RX</th><th>Last seen</th><th>Age</th></tr></thead><tbody id="nodetable"></tbody></table></div><div id="nodeEmpty"></div></article></section>
+<section id="history" class="page hidden"><div class="panel"><h2 class="brand-heading"><img src="/nexus-logo.png" alt="" aria-hidden="true" class="heading-emblem"><span>LOCAL MESSAGE HISTORY // LAST 500</span></h2><p class="muted">Plaintext SQLite archive. Simulator history is temporary. TX means submitted, not delivered.</p><button id="refreshHistory">Refresh</button> <button id="exportHistory">Export CSV</button><div id="historylog" class="log"></div></div></section>
+<section id="diagnostics" class="page hidden"><article class="panel"><div class="line"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Network health</h2><button id="exportDiag">Download diagnostic report</button></div>
+<p id="summary"></p><p class="muted">Connection status describes the local radio session. Check reception on a separate node. Reports omit chat, sender names, addresses, keys and error text.</p></article>
+<div class="layout"><article class="panel mt"><div class="line"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 9a2 2 0 1 0 .01 0 M7 6a7 7 0 0 0 0 10 M17 6a7 7 0 0 1 0 10 M4 3a11 11 0 0 0 0 16 M20 3a11 11 0 0 1 0 16 M12 13v9"/></svg>Meshtastic</h2><button id="mtreconnect">Reconnect</button></div>
+ <div id="mtguide" class="guide"></div><dl id="mthealth"></dl><h3>Connection history</h3><div class="changes" id="mtchanges"></div></article><article class="panel mc"><div class="line"><h2><svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M12 9a2 2 0 1 0 .01 0 M7 6a7 7 0 0 0 0 10 M17 6a7 7 0 0 1 0 10 M4 3a11 11 0 0 0 0 16 M20 3a11 11 0 0 1 0 16 M12 13v9"/></svg>MeshCore</h2><button id="mcreconnect">Reconnect</button></div>
+ <div id="mcguide" class="guide"></div><dl id="mchealth"></dl><h3>Connection history</h3><div class="changes" id="mcchanges"></div></article></div></section>
+<section id="appearance" class="page hidden"><div class="panel wide"><label for="fontsize">Interface text size</label><select id="fontsize"><option value="14">Compact</option><option value="15">Default</option><option value="17">Large</option><option value="19">Extra large</option></select><p><label><input type="checkbox" id="sound"> Incoming message sound</label></p><div class="appearance-head"><img src="/nexus-logo.png" alt="Darkwatch Nexus emblem"><div><h2>DARKWATCH APPEARANCE</h2><p class="muted">Ancient symbols. Modern signals. Beyond the grid.</p></div></div><p>Customize the background glyph rain. Changes apply immediately and are saved in this browser.</p><div class="rain-preview"><canvas id="previewRain" aria-hidden="true"></canvas><strong>𓂀 DARKWATCH // LIVE PREVIEW</strong></div><div class="rain-presets" role="group" aria-label="Glyph rain mode"><button type="button" data-rain="off" aria-pressed="false">Off<small>Clean interface</small></button><button type="button" data-rain="subtle" aria-pressed="false">Subtle<small>Dark crimson · default</small></button><button type="button" data-rain="standard" aria-pressed="false">Standard<small>Visible falling glyphs</small></button><button type="button" data-rain="darkwatch" aria-pressed="false">Darkwatch<small>Immersive scarlet rain</small></button></div><div class="rain-controls"><div><label for="rainSpeed">Speed <output id="rainSpeedOut"></output></label><input id="rainSpeed" type="range" min="20" max="160" step="5"></div><div><label for="rainDensity">Density <output id="rainDensityOut"></output></label><input id="rainDensity" type="range" min="10" max="100" step="5"></div><div><label for="rainBrightness">Brightness / opacity <output id="rainBrightnessOut"></output></label><input id="rainBrightness" type="range" min="5" max="65" step="5"></div></div><div class="rain-switches"><label><input type="checkbox" id="rainGold"> Occasional gold highlights</label><label><input type="checkbox" id="rainMotion"> Enable animation</label></div><p class="rain-status" id="rainStatus" role="status"></p><button type="button" id="rainReset">Reset appearance</button><div id="bootOptions"><label><input type="checkbox" id="nxAuto"> Show intro on startup</label><button type="button" id="nxReplay">Replay intro</button></div><p class="muted">Reduced-motion system preferences are respected. Animation stops in hidden tabs. Glyph imagery is bundled and needs no internet connection. Radio traffic and connection logic are unaffected.</p></div></section></main></div><script>
 const $=id=>document.getElementById(id),token='__TOKEN__';let state=null,history=[],page='dashboard',last='',configured=false,previousRx=null,audio=null;
 function uptime(v){return [Math.floor(v/3600)?Math.floor(v/3600)+'h':'',Math.floor(v%3600/60)?Math.floor(v%3600/60)+'m':'',v%60+'s'].filter(Boolean).join(' ')}
 const fontSize=$('fontsize'),sound=$('sound'); fontSize.value=localStorage.getItem('nexusFontSize')||'15'; function applyFont(){document.documentElement.style.setProperty('--ui-size',fontSize.value+'px')}applyFont(); fontSize.onchange=()=>{applyFont();localStorage.setItem('nexusFontSize',fontSize.value)};
@@ -180,7 +353,291 @@ sound.onchange=async()=>{if(sound.checked){try{audio=audio||new AudioContext();a
 function beep(){if(!sound.checked||!audio||audio.state!=='running')return;let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=660;g.gain.setValueAtTime(.04,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.2)}
 function activity(s,p){let a=el('span','','activity');for(let d of ['RX','TX'])a.append(el('span',d,s.activity?.[p]?.[d]?'lit':''));return a}
 function graph(s){let b=s.traffic||{MT:[],MC:[]},max=Math.max(1,...b.MT,...b.MC);fill('traffic',b.MT.map((v,i)=>{let d=el('div','');for(let x of [v,b.MC[i]]){let bar=el('i','');bar.style.height=(x?Math.max(5,x/max*100):0)+'%';d.append(bar)}d.title='MT '+v+' / MC '+b.MC[i];return d}));$('traffic').setAttribute('aria-label','Last minute message events: MT '+b.MT.reduce((a,b)=>a+b,0)+', MC '+b.MC.reduce((a,b)=>a+b,0))}
-function el(tag,text,cls){let n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}function fill(id,items){$(id).replaceChildren(...items)}function notify(t){$('notice').textContent=t}async function post(d){try{let r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Nexus-Token':token},body:JSON.stringify(d)}),j=await r.json();notify(j.error||'Request accepted');return r.ok}catch(e){notify('Request failed: '+e);return false}}function show(p){page=p;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));if(p==='chat')$('chat').append($('chatpanel'));else if(p==='dashboard')$('dashboard').querySelector('.layout').prepend($('chatpanel'));if(p==='history')loadHistory()}document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.page||b.dataset.go));function logrow(e){return el('div',e.time+' // '+e.kind+' // '+e.text,'logline '+(e.kind.startsWith('MT')?'mt':e.kind.startsWith('MC')?'mc':''))}function render(s){state=s;for(let p of ['MT','MC']){let id=p.toLowerCase(),c=s.config[p],live=['Connected','Simulator'].includes(s.status[p]);$(id+'link').textContent=(c.transport||'usb').toUpperCase()+' · '+s.status[p];$('flow'+id).classList.toggle('online',live);$('flow'+id).classList.toggle('moving',live&&!!(s.activity?.[p]?.RX||s.activity?.[p]?.TX));}$('netstate').textContent=s.enabled?'Bridge active':'Bridge paused';for(let p of ['MT','MC']){let id=p.toLowerCase();fill(id+'status',[el('span','', 'dot '+(['Connected','Simulator'].includes(s.status[p])?'on':/Connecting|Reconnecting|Waiting|requested/.test(s.status[p])?'wait':'')),el('span',s.status[p]+(s.status[p]==='Reconnecting'?' · '+(s.retry?.[p]||0)+'s':'')),activity(s,p),el('small',s.errors?.[p]?'Last error: '+s.errors[p]:'','connerror')]);$(id+'reconnect').disabled=s.enabled||s.sim||s.status[p]==='Reconnect requested';$(id+'cfg').textContent=(s.config[p].transport==='ble'?'ᛒ Bluetooth · '+s.config[p].address:s.config[p].transport==='tcp'?'◉ TCP · '+s.config[p].host+':'+s.config[p].tcp_port:'↔ USB · '+s.config[p].port)+' · Channel '+s.config[p].channel} let healthy=['MT','MC'].every(p=>['Connected','Simulator'].includes(s.status[p]));let mode=!healthy?'offline':s.enabled?'active':'paused';$('bridge').textContent=(s.sim?'SIMULATOR · ':'')+'● BRIDGE '+mode.toUpperCase();$('bridge').className=mode+'-state';$('netstate').textContent='Bridge '+mode;$('toggle').disabled=!healthy&&!s.enabled;for(let p of ['mt','mc']){let r=s.rf?.[p.toUpperCase()]||{};for(let [k,u,lo,hi] of [['rssi',' dBm',-130,-30],['snr',' dB',-20,15]]){let v=r[k];$(p+k).textContent=typeof v==='number'?v.toFixed(1)+u:'—';$(p+k+'bar').style.width=typeof v==='number'?Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100))+'%':'0%'}$(p+'rftime').textContent=r.time?'Last sample '+r.time+' · not live link quality':'Waiting for reported RF data'}$('toggle').textContent=s.enabled?'Pause forwarding':'Enable forwarding';fill('metrics',Object.entries({...s.count,Queued:s.queued}).map(([k,v])=>{let n=el('div','','panel metric');n.append(el('small',k),el('strong',v));return n}));$('mapping').textContent='MT CH '+s.config.MT.channel+' ↔ MC CH '+s.config.MC.channel;let nodes=s.nodes||[];fill('shortnodes',nodes.slice(-5).reverse().map(n=>el('p',n.network+' • '+n.name,n.network.toLowerCase())));fill('nodetable',nodes.map(n=>{let tr=el('tr','');for(let v of [n.network,n.name,n.channel,n.last])tr.append(el('td',v));return tr}));graph(s);let totalRx=s.rx.MT+s.rx.MC;if(previousRx!==null&&totalRx>previousRx)beep();previousRx=totalRx;let diagnostic=['MT connection attempts: '+(s.attempts?.MT||0),'MC connection attempts: '+(s.attempts?.MC||0),'MT transport last checked: '+(s.mt_health_at||'Not checked'),'MT monitored disconnects: '+(s.mt_disconnects||0),'MT monitored recoveries: '+(s.mt_recoveries||0),'MC TCP last device response: '+(s.mc_health_at||'Not checked'),'Uptime: '+uptime(s.uptime),'MT received: '+s.rx.MT,'MC received: '+s.rx.MC,'Queued for submission: '+s.queued,'Blocked: '+s.count.Blocked];for(let id of ['diag','shortdiag'])fill(id,diagnostic.map(x=>el('p',x)));if(!configured){for(let p of ['mt','mc']){let c=s.config[p.toUpperCase()];$(p+'port').value=c.port||'';$(p+'mode').value=c.transport||'usb';$(p+'addr').value=c.address||'';$(p+'host').value=c.host||'';$(p+'tcpport').value=c.tcp_port||(p==='mt'?4403:5000);modeUI(p);}$('mtch').value=s.config.MT.channel;$('mcch').value=s.config.MC.channel;configured=true} $('simcontrols').classList.toggle('hidden',!s.sim);let key=JSON.stringify(s.events);if(key!==last){last=key;fill('relaylog',s.events.map(logrow));fill('chatlog',s.events.filter(e=>/ (RX|TX)$/.test(e.kind)).map(e=>{let n=el('div','','bubble '+(e.kind.endsWith('TX')?'tx':e.kind.startsWith('MT')?'mt':'mc'));let tx=e.kind.endsWith('TX'),suffix=' (submitted; delivery unconfirmed)';n.append(el('small',e.time.slice(-8)+' · '+e.kind),el('div',tx&&e.text.endsWith(suffix)?e.text.slice(0,-suffix.length):e.text));if(tx&&e.text.endsWith(suffix))n.append(el('div','Submitted · delivery unconfirmed','txnote'));return n}));$('chatlog').scrollTop=$('chatlog').scrollHeight;$('relaylog').scrollTop=$('relaylog').scrollHeight}}async function poll(){try{let r=await fetch('/api/state');if(!r.ok)throw Error(r.status);render(await r.json())}catch(e){$('bridge').textContent='Dashboard disconnected';$('toggle').disabled=true;for(let p of ['mt','mc']){fill(p+'status',[el('span','','dot wait'),el('span','Status unavailable')]);$(p+'link').textContent='Status unavailable';$('flow'+p).classList.remove('online','moving');$(p+'reconnect').disabled=true}$('netstate').textContent='Dashboard offline'}finally{setTimeout(poll,1000)}}for(let p of ['MT','MC'])$(p.toLowerCase()+'reconnect').onclick=()=>post({action:'reconnect',radio:p});$('toggle').onclick=()=>post({action:'toggle',enabled:!state.enabled});$('message').oninput=()=>{$('bytes').textContent=new TextEncoder().encode($('message').value).length+' / 120 bytes'};$('compose').onsubmit=async e=>{e.preventDefault();if(await post({action:'send',dest:$('dest').value,text:$('message').value})){$('message').value='';$('message').oninput()}};for(let p of ['MT','MC'])$('inject'+p).onclick=()=>post({action:'inject',dest:p,text:$('message').value||'Hello from '+p});$('settings').onsubmit=async e=>{e.preventDefault();if(await post({action:'settings',MT:radioSettings('mt'),MC:radioSettings('mc')}))notify('Saved. Close Nexus and restart to apply.')};async function loadHistory(){try{history=await (await fetch('/api/history')).json();fill('historylog',history.map(logrow))}catch(e){notify('History unavailable')}}$('refreshHistory').onclick=loadHistory;$('exportHistory').onclick=async()=>{await loadHistory();let esc=v=>'"'+String(v).replace(/^[=+\-@\t\r]/,"'$&").replaceAll('"','""')+'"';let a=el('a','');a.href=URL.createObjectURL(new Blob(['time,kind,text\n'+history.map(r=>[r.time,r.kind,r.text].map(esc).join(',')).join('\n')],{type:'text/csv'}));a.download='nexus-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};function modeUI(p){let mode=$(p+'mode').value;for(let m of ['usb','ble','tcp'])$(p+m).classList.toggle('hidden',m!==mode)}function radioSettings(p){return {transport:$(p+'mode').value,port:$(p+'port').value,address:$(p+'addr').value,host:$(p+'host').value,tcp_port:Number($(p+'tcpport').value),channel:Number($(p+'ch').value)}}for(let p of ['mt','mc'])$(p+'mode').onchange=()=>modeUI(p);$('scan').onclick=async()=>{let b=$('scan');b.disabled=true;fill('scanresults',[el('p','Scanning for nearby Bluetooth devices (15 seconds)…')]);try{let r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Nexus-Token':token},body:JSON.stringify({action:'scan'})});let j=await r.json();if(!r.ok)throw Error(j.error);fill('scanresults',j.devices.length?j.devices.map(d=>{let row=el('div','','scanitem');row.append(el('span',d.name+' · '+d.address+' · '+d.rssi+' dBm'));for(let p of ['mt','mc']){let x=el('button','Use for '+p.toUpperCase());x.type='button';x.onclick=()=>{$(p+'mode').value='ble';$(p+'addr').value=d.address;modeUI(p)};row.append(x)}return row}):[el('p','No advertisements found. Disconnect phone apps and retry.')])}catch(e){fill('scanresults',[el('p',String(e))])}finally{b.disabled=false}};const profileKey='nexusConnectionProfiles';function profiles(){try{return JSON.parse(localStorage.getItem(profileKey)||'{}')}catch{return {}}}function refreshProfiles(){fill('profiles',Object.keys(profiles()).map(name=>{let o=el('option',name);o.value=name;return o}))}refreshProfiles();$('saveProfile').onclick=()=>{let name=$('profileName').value.trim();if(!name||name.length>60)return notify('Enter a profile name (1–60 characters)');let a=profiles();Object.defineProperty(a,name,{value:{mt:radioSettings('mt'),mc:radioSettings('mc')},enumerable:true,configurable:true,writable:true});localStorage.setItem(profileKey,JSON.stringify(a));refreshProfiles();$('profiles').value=name;notify('Profile stored in this browser')};$('loadProfile').onclick=()=>{let a=profiles()[$('profiles').value];if(!a)return;for(let p of ['mt','mc']){let c=a[p];for(let [k,v] of Object.entries({mode:c.transport,port:c.port,addr:c.address,host:c.host,tcpport:c.tcp_port,ch:c.channel}))$(p+k).value=v??'';modeUI(p)}notify('Profile loaded into form; save and restart to apply')};$('removeProfile').onclick=()=>{let a=profiles();delete a[$('profiles').value];localStorage.setItem(profileKey,JSON.stringify(a));refreshProfiles()};$('exportDiag').onclick=async()=>{try{let r=await fetch('/api/diagnostic-report');if(!r.ok)throw Error(r.status);let a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(await r.json(),null,2)],{type:'application/json'}));a.download='nexus-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){notify('Diagnostic export failed: '+e)}};poll();
+function el(tag,text,cls){let n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}function fill(id,items){$(id).replaceChildren(...items)}function notify(t){$('notice').textContent=t}async function post(d){try{let r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Nexus-Token':token},body:JSON.stringify(d)}),j=await r.json();notify(j.error||'');return r.ok}catch(e){notify('Request failed: '+e);return false}}const ports=['MT','MC'], ready=t=>['Connected','Simulator'].includes(t);
+function show(p){
+ page=p;
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==p));
+ document.querySelectorAll('nav button').forEach(x=>{x.classList.toggle('active',x.dataset.page===p);x.setAttribute('aria-current',x.dataset.page===p?'page':'false')});
+ if(p==='chat')$('chat').append($('chatpanel'));
+ else if(p==='dashboard')$('dashboard').querySelector('.layout').prepend($('chatpanel'));
+ $('expandChat').hidden=p==='chat';
+ if(p==='history')loadHistory();
+ if(state)render(state);
+}
+document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.page||b.dataset.go));
+function age(t){return t==null?'—':t<1?'now':uptime(t)+' ago'}
+function label(id,text,style=''){const x=$(id);x.textContent=text;x.className='pill '+style}
+function logrow(e){
+ const n=el('div','','logline '+(e.kind.startsWith('MT')?'mt':e.kind.startsWith('MC')?'mc':''));
+ n.append(el('time',page==='history'?e.time:e.time.slice(-8)),el('b',e.kind+'  ','tone'),document.createTextNode(e.text));
+ return n;
+}
+function updateChat(s){
+ const f=$('chatFilter').value, rows=s.events.filter(e=>/^(MT|MC) (RX|TX)$/.test(e.kind)&&e.kind.startsWith(f));
+ const log=$('chatlog'),follow=log.scrollHeight-log.scrollTop-log.clientHeight<45;
+ fill('chatlog',rows.map(e=>{
+   const tx=e.kind.endsWith('TX'),suffix=' (submitted; delivery unconfirmed)';
+   const n=el('div','','bubble '+e.kind.slice(0,2).toLowerCase()+(tx?' tx':''));
+   n.append(el('b',e.kind.replace(' ',' · ')),el('time',e.time.slice(-8)),
+       el('div',tx&&e.text.endsWith(suffix)?e.text.slice(0,-suffix.length):e.text));
+   if(tx)n.append(el('div',s.sim?'Simulated · no radio traffic':'Submitted · delivery unconfirmed','txnote'));
+   return n;
+ }));
+ if(!rows.length){
+   const box=el('div','');box.id='empty';
+   box.append($('chatpanel').querySelector('svg').cloneNode(true),el('strong',f?'No '+f+' messages yet':'Waiting for messages'),
+     el('span',s.sim?'Use a Simulate RX button below to receive a sample.':'Incoming channel text and manual sends will appear here.'));
+   log.append(box);
+ }
+ if(follow)log.scrollTop=log.scrollHeight;
+}
+$('chatFilter').onchange=()=>{if(state)updateChat(state)};
+function svgNode(name,attrs,text){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',name);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+ if(text!==undefined)n.textContent=text;
+ return n;
+}
+function plot(s,key,low,high){
+ const host=$(key+'plot'),w=host.clientWidth,h=host.clientHeight;
+ if(!w||!h)return;
+ const secs=Number($('window').value),x=t=>38+(w-47)*(1-t/secs),y=v=>10+(h-34)*(1-(v-low)/(high-low));
+ const series=ports.map(p=>s.signals[p].filter(v=>v.age<=secs&&Number.isFinite(v[key])));
+ const all=series.flat().map(v=>v[key]);
+ if(all.length){low=Math.min(low,Math.floor(Math.min(...all)/10)*10);high=Math.max(high,Math.ceil(Math.max(...all)/10)*10)}
+ const svg=svgNode('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':key.toUpperCase()+' over '+secs+' seconds, '+all.length+' readings'});
+ function text(a,b,t,anchor='end'){svg.append(svgNode('text',{x:a,y:b,fill:'#aea2b1','font-size':10,'font-family':'monospace','text-anchor':anchor},t))}
+ for(let i=0;i<=4;i++){
+   const pos=x(secs*i/4);
+   svg.append(svgNode('line',{x1:pos,x2:pos,y1:9,y2:h-23,stroke:'#2e2530','stroke-dasharray':'3 4'}));
+   text(pos,h-5,i?'−'+secs*i/4+'s':'now',i===0?'end':i===4?'start':'middle');
+ }
+ for(let i=0;i<=2;i++){
+   const v=low+(high-low)*i/2;
+   svg.append(svgNode('line',{x1:38,x2:w-9,y1:y(v),y2:y(v),stroke:'#39303c'}));text(29,y(v)+3,v);
+ }
+ const legend=[];
+ series.forEach((data,i)=>{
+   const p=ports[i],col=i?'#c09aff':'#5ce7ae',latest=data.at(-1);
+   legend.push(el('span',p+' '+(latest?latest[key].toFixed(1):'—'),p.toLowerCase()));
+   if(!latest)return;
+   const line=data.map((v,j)=>(!j||data[j-1].age-v.age>60?'M':'L')+x(v.age)+' '+y(v[key])).join(' ');
+   svg.append(svgNode('path',{d:line,stroke:col,'stroke-width':2,fill:'none','stroke-linejoin':'round'}));
+   data.forEach(v=>{
+     const a=x(v.age),b=y(v[key]),r=v===latest?4:2.6;
+     const n=svgNode(i?'rect':'circle',i?{x:a-r,y:b-r,width:2*r,height:2*r,transform:'rotate(45 '+a+' '+b+')',fill:col}:{cx:a,cy:b,r,fill:col});
+     n.append(svgNode('title',{},p+' · '+v[key]+' '+(key==='snr'?'dB':'dBm')+' · '+age(Math.floor(v.age))));
+     svg.append(n);
+   });
+ });
+ fill(key+'legend',legend);
+ host.replaceChildren(svg);
+ if(!all.length)host.append(el('div','No '+key.toUpperCase()+' samples in this window','emptyChart'));
+}
+// The optional chart preview runs only in the simulator. No events, counters or radio calls.
+let sampleCharts=false;
+const examples=Object.fromEntries(ports.map((p,i)=>[p,Array.from({length:31},(_,j)=>{
+ const wave=Math.sin(j*0.67+i*2)*5+Math.cos(j*1.73+i)*3+Math.sin(j*3.4+i)*3;
+ return {age:300-j*10,rssi:Math.round((i?-101:-72)+wave*1.4),
+   snr:Math.round(((i?-1:7)+Math.cos(j*0.51)*3+wave*0.5)*10)/10};
+})]));
+$('sample').onclick=()=>{if(state?.sim){sampleCharts=!sampleCharts;charts()}};
+function charts(){
+ if(!state||page!=='dashboard')return;
+ const preview=state.sim&&sampleCharts;
+ $('sample').hidden=!state.sim;
+ $('sample').setAttribute('aria-pressed',String(preview));
+ $('sample').textContent=preview?'Exit sample':'Sample charts';
+ const source=preview?{signals:examples}:state;
+ plot(source,'rssi',-130,-30);plot(source,'snr',-20,20);
+ if(preview){$('rfAge').textContent='Sample charts · fictional readings · frozen time';return}
+ fill('rfAge',ports.map(p=>el('span',p+' · '+(state.health[p].sample_age==null?'No sample':age(state.health[p].sample_age)))));
+ if(state.sim)$('rfAge').append(el('span','Simulated RF'));
+}
+$('window').onchange=charts;
+window.addEventListener('resize',charts);
+function directory(s){
+ const query=$('find').value.trim().toLowerCase();
+ const rows=s.nodes.filter(n=>[n.network,n.name,radioNames[n.network]].some(v=>v.toLowerCase().includes(query)));
+ fill('nodetable',rows.map(n=>{
+   const tr=el('tr','',''+n.network.toLowerCase());
+   for(const v of [radioNames[n.network],n.name,n.channel,n.count,n.last,age(n.age)])tr.append(el('td',v,tr.children.length?'':'tone'));
+   return tr;
+ }));
+ $('nodeEmpty').textContent=rows.length?rows.length+' entries':query?'No matches.':'Waiting for incoming channel messages.';
+}
+$('find').oninput=()=>{if(state)directory(state)};
+function health(s,p){
+ const id=p.toLowerCase(),h=s.health[p],c=s.config[p],online=ready(s.status[p]),retry=s.retry[p];
+ const cfg=(c.transport==='tcp'?'TCP · '+c.host+':'+c.tcp_port:c.transport==='ble'?'BLE · '+c.address:s.sim?'Simulator':'USB · '+c.port)+' · CH '+c.channel;
+ $(id+'cfg').textContent=cfg;
+ label(id+'status',s.status[p]+(retry?' '+retry+'s':''),online?'good':retry||s.status[p]==='Error'?'bad':'');
+ $(id+'time').textContent=(h.connected_for==null?'Offline':'Up '+uptime(h.connected_for))+'  ·  RX '+s.rx[p]+'  /  TX '+h.tx;
+ $(id+'pulse').replaceChildren(activity(s,p));
+ $(id+'reconnect').disabled=s.enabled||s.sim||s.status[p]==='Reconnect requested';
+ if(page!=='diagnostics')return;
+ const rows=[
+   ['Active mapping',cfg],['Session uptime',h.connected_for==null?'—':uptime(h.connected_for)],
+   ['Last incoming text',age(h.rx_age)],['Last submission',age(h.tx_age)],
+   ['Last RF sample',age(h.sample_age)],['Connection attempts',h.attempts],
+   ['Drops / recoveries',h.drops+' / '+h.recoveries],['Manual reconnects',h.requested],
+   ['Worker errors',h.errors],['Retry delay',retry?retry+'s':'—']];
+ if(c.transport!=='usb'&&!s.sim)rows.push(['Last transport check',(p==='MT'?s.mt_health_at:s.mc_health_at)||'—']);
+ fill(id+'health',rows.flatMap(([a,b])=>[el('dt',a),el('dd',b)]));
+ const tips=s.sim?'Simulator running. Use Simulate '+p+' RX to test incoming text and sample readings.':
+   !online?(c.transport==='usb'?'Check the USB cable and port assignment. Close other radio apps.':'Verify the selected transport and radio address.')+(s.enabled?' Pause forwarding before reconnecting.':''):
+   !s.rx[p]?'Connected. Send a test from another node on the mapped channel. Check the channel slot and radio preset if nothing arrives.':
+   h.sample_age==null?'Receiving text. The radio has not supplied signal measurements.':
+   'Receiving channel text. A quiet network alone does not indicate a disconnect.';
+ $(id+'guide').textContent=tips+(s.errors[p]?' Last error · '+s.errors[p]:'');
+ fill(id+'changes',h.transitions.map(([time,what])=>{const row=el('div','');row.append(el('time',time),document.createTextNode(what));return row}));
+ if(!h.transitions.length)$(id+'changes').textContent=s.sim?'Local simulator session':'Waiting for a connection';
+}
+function render(s){
+ state=s;renderManual(s);
+ $('clock').textContent=new Date().toLocaleTimeString('en-GB');
+ label('session',s.sim?'Simulator':'Live session',s.sim?'':'good');
+ for(const p of ports)health(s,p);
+ const healthy=ports.every(p=>ready(s.status[p]));
+ label('bridge',!healthy?(s.enabled?'Link down · armed':'Link down'):s.enabled?'Active':'Paused',!healthy?'bad':s.enabled?'good':'');
+ $('toggle').disabled=!healthy&&!s.enabled;
+ $('toggle').textContent=s.enabled?'Pause forwarding':'Enable forwarding';
+ $('toggle').classList.toggle('active',s.enabled);
+ $('mapping').textContent='MT CH '+s.config.MT.channel+'  /  MC CH '+s.config.MC.channel;
+ fill('metrics',Object.entries({...s.count,Queued:s.queued}).map(([k,v])=>{
+   const box=el('div','','metric '+(k.startsWith('MT')?'mt':k.startsWith('MC')?'mc':''));
+   box.append(el('span',k==='Sent'?(s.sim?'Simulated':'Submitted'):k.replace(' → ',' to ')),el('strong',v));return box;
+ }));
+ const total=s.rx.MT+s.rx.MC;
+ if(previousRx!==null&&total>previousRx)beep();previousRx=total;
+ if(page==='dashboard'){
+   charts();graph(s);
+   fill('trafficKey',ports.map(p=>el('span',radioNames[p]+' · '+s.traffic[p].reduce((a,b)=>a+b,0),p.toLowerCase()+' tone')));
+ }
+ if(page==='nodes')directory(s);
+ $('summary').textContent='Bridge uptime '+uptime(s.uptime)+' · '+s.queued+' queued · '+s.count.Blocked+' blocked · '+(s.enabled?'Pause forwarding to reconnect a radio.':s.sim?'Reconnect is available in live mode.':'Forwarding paused.');
+ if(!configured){
+   for(const p of ['mt','mc']){
+     const c=s.config[p.toUpperCase()];
+     $(p+'port').value=c.port||'';$(p+'mode').value=c.transport||'usb';
+     $(p+'addr').value=c.address||'';$(p+'host').value=c.host||'';
+     $(p+'tcpport').value=c.tcp_port||(p==='mt'?4403:5000);$(p+'ch').value=c.channel;modeUI(p);
+   }
+   configured=true;
+ }
+ $('simcontrols').classList.toggle('hidden',!s.sim);
+ const key=JSON.stringify(s.events);
+ if(key!==last){
+   last=key;updateChat(s);
+   fill('relaylog',s.events.slice().reverse().map(logrow));
+   if(!s.events.length)$('relaylog').append(el('p','No activity yet.','muted'));
+ }
+}
+async function poll(){
+ try{
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),6500);
+   let r;
+   try{r=await fetch('/api/state',{signal:controller.signal})}finally{clearTimeout(timer)}
+   if(!r.ok)throw Error(r.status);
+   render(await r.json());
+ }catch(e){
+   state=null;updateCompose();
+   label('session','Offline','bad');label('bridge','Offline','bad');$('toggle').disabled=true;
+   $('sendMode').textContent='Dashboard offline';
+   for(const p of ['mt','mc']){
+     label(p+'status','Unknown','bad');$(p+'reconnect').disabled=true;$(p+'time').textContent='Status unavailable';$(p+'pulse').replaceChildren();
+   }
+   $('summary').textContent='Dashboard offline. Readings below are from the last update.';
+   $('rfAge').textContent='Offline · last known readings';
+ }finally{setTimeout(poll,1000)}
+}
+for(const p of ['MT','MC'])$(p.toLowerCase()+'reconnect').onclick=()=>post({action:'reconnect',radio:p});
+$('toggle').onclick=()=>post({action:'toggle',enabled:!state.enabled});
+let draft=null, busySend=false, lastReceipts='', expiry;
+const sendBox=$('reviewBox'), messageField=$('message'), targetField=$('dest');
+const radioNames={MT:'Meshtastic',MC:'MeshCore'};
+function updateCompose(){
+ const bytes=new TextEncoder().encode(messageField.value).length;
+ $('bytes').textContent=bytes+' / 120 bytes';
+ $('bytes').style.color=bytes>120?'var(--red)':'';
+ $('reviewSend').disabled=busySend||!state||!targetField.value||!messageField.value.trim()||bytes>120;
+ messageField.disabled=targetField.disabled=busySend;
+}
+function renderManual(s){
+ updateCompose();
+ $('sendMode').textContent=s.sim?'Simulator · no radio traffic':'Manual sends can transmit while forwarding is paused';
+ $('sendHelp').textContent=s.sim?'Simulation only':'Submitted means local handoff only';
+ const rows=s.manual||[], key=JSON.stringify(rows);
+ const lastRow=rows[0];
+ if(lastRow && $('sendNotice').textContent.startsWith('Send #'+lastRow.ref+' ')){
+   const results=Object.values(lastRow.result);
+   if(results.includes('Unconfirmed'))sendNotice('Send #'+lastRow.ref+' · Check the receiving device before retrying.');
+   else if(results.every(v=>v==='Not sent'))sendNotice('Send #'+lastRow.ref+' · Nothing submitted. Review the links before retrying.');
+   else if(results.includes('Not sent'))sendNotice('Send #'+lastRow.ref+' · Check both results. Retry only the unsent side.');
+   else if(results.every(v=>v==='Simulated'||v==='Submitted'))sendNotice('');
+ }
+ if(key===lastReceipts)return;
+ lastReceipts=key;
+ $('manualBox').hidden=!rows.length;
+ fill('receipts',rows.map(row=>{
+   const line=el('div','','sendRow');
+   line.append(el('small',row.time+'  #'+row.ref));
+   for(const [p,status] of Object.entries(row.result)){
+     const label=p+' CH '+row.channels[p]+' · '+status;
+     line.append(el('strong',label,['Unconfirmed','Not sent'].includes(status)?'warn':p.toLowerCase()));
+   }
+   return line;
+ }));
+}
+async function manualAction(body){
+ const r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Nexus-Token':token},body:JSON.stringify(body)});
+ const result=await r.json();
+ if(!r.ok)throw Object.assign(new Error(result.error||'Reload the dashboard.'),{rejected:true});
+ return result;
+}
+function sendNotice(text){$('sendNotice').textContent=text}
+messageField.oninput=targetField.onchange=updateCompose;
+$('compose').onsubmit=async e=>{
+ e.preventDefault();
+ if($('reviewSend').disabled||sendBox.open)return;
+ busySend=true;updateCompose();sendNotice('');
+ try{
+   draft=await manualAction({action:'review',dest:targetField.value,text:messageField.value});
+   const ports=Object.keys(draft.channels);
+   $('reviewMode').textContent=(draft.simulator?'SIMULATOR':'LIVE RADIO')+'  /  #'+draft.ref;
+   fill('reviewRoutes',ports.map(p=>{
+     const row=el('div','');
+     row.append(el('strong',radioNames[p],p.toLowerCase()),el('span','Channel '+draft.channels[p]));
+     return row;
+   }));
+   $('reviewText').textContent=draft.payload;
+   $('reviewNote').textContent=draft.simulator?'This test stays in the simulator. No radio will transmit.':
+     'Confirm the channel slots on your radios. Manual sends can transmit while forwarding is paused. '+(ports.length===2?'Each radio submits separately. One may succeed if the other fails.':'');
+   $('confirmSend').textContent=draft.simulator?'Simulate send':ports.length===2?'Send to both':'Send to '+ports[0];
+   $('confirmSend').disabled=false;
+   sendBox.showModal();
+   $('editSend').focus();
+   expiry=setTimeout(()=>{if(sendBox.open){sendBox.close();sendNotice('Review expired. Nothing queued. Review again.')}},60000);
+ }catch(err){sendNotice(err.rejected?err.message:'Review unavailable. Nothing queued. Check the dashboard connection.')}
+ finally{busySend=false;updateCompose()}
+};
+$('editSend').onclick=()=>sendBox.close();
+sendBox.onclose=()=>{clearTimeout(expiry);draft=null};
+$('confirmSend').onclick=async()=>{
+ if(!draft||!sendBox.open||busySend)return;
+ const {ticket,ref}=draft;
+ busySend=true;updateCompose();$('confirmSend').disabled=true;sendBox.close();
+ sendNotice('Checking destinations…');
+ try{
+   const row=await manualAction({action:'send',ticket});
+   messageField.value='';targetField.value='';
+   sendNotice('Send #'+row.ref+' · Check each radio below before retrying.');
+ }catch(err){
+   sendNotice(err.rejected?err.message:'Result unknown for #'+ref+'. Check recent sends before retrying.');
+ }finally{busySend=false;updateCompose()}
+};
+for(let p of ['MT','MC'])$('inject'+p).onclick=()=>post({action:'inject',dest:p,text:$('message').value||'Hello from '+p});$('settings').onsubmit=async e=>{e.preventDefault();if(await post({action:'settings',MT:radioSettings('mt'),MC:radioSettings('mc')}))notify('Saved. Close Nexus and restart to apply.')};async function loadHistory(){try{history=await (await fetch('/api/history')).json();fill('historylog',history.map(logrow))}catch(e){notify('History unavailable')}}$('refreshHistory').onclick=loadHistory;$('exportHistory').onclick=async()=>{await loadHistory();let esc=v=>'"'+String(v).replace(/^[=+\-@\t\r]/,"'$&").replaceAll('"','""')+'"';let a=el('a','');a.href=URL.createObjectURL(new Blob(['time,kind,text\n'+history.map(r=>[r.time,r.kind,r.text].map(esc).join(',')).join('\n')],{type:'text/csv'}));a.download='nexus-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};function modeUI(p){let mode=$(p+'mode').value;for(let m of ['usb','ble','tcp'])$(p+m).classList.toggle('hidden',m!==mode)}function radioSettings(p){return {transport:$(p+'mode').value,port:$(p+'port').value,address:$(p+'addr').value,host:$(p+'host').value,tcp_port:Number($(p+'tcpport').value),channel:Number($(p+'ch').value)}}for(let p of ['mt','mc'])$(p+'mode').onchange=()=>modeUI(p);$('scan').onclick=async()=>{let b=$('scan');b.disabled=true;fill('scanresults',[el('p','Scanning for nearby Bluetooth devices (15 seconds)…')]);try{let r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Nexus-Token':token},body:JSON.stringify({action:'scan'})});let j=await r.json();if(!r.ok)throw Error(j.error);fill('scanresults',j.devices.length?j.devices.map(d=>{let row=el('div','','scanitem');row.append(el('span',d.name+' · '+d.address+' · '+d.rssi+' dBm'));for(let p of ['mt','mc']){let x=el('button','Use for '+p.toUpperCase());x.type='button';x.onclick=()=>{$(p+'mode').value='ble';$(p+'addr').value=d.address;modeUI(p)};row.append(x)}return row}):[el('p','No advertisements found. Disconnect phone apps and retry.')])}catch(e){fill('scanresults',[el('p',String(e))])}finally{b.disabled=false}};const profileKey='nexusConnectionProfiles';function profiles(){try{return JSON.parse(localStorage.getItem(profileKey)||'{}')}catch{return {}}}function refreshProfiles(){fill('profiles',Object.keys(profiles()).map(name=>{let o=el('option',name);o.value=name;return o}))}refreshProfiles();$('saveProfile').onclick=()=>{let name=$('profileName').value.trim();if(!name||name.length>60)return notify('Enter a profile name (1–60 characters)');let a=profiles();Object.defineProperty(a,name,{value:{mt:radioSettings('mt'),mc:radioSettings('mc')},enumerable:true,configurable:true,writable:true});localStorage.setItem(profileKey,JSON.stringify(a));refreshProfiles();$('profiles').value=name;notify('Profile stored in this browser')};$('loadProfile').onclick=()=>{let a=profiles()[$('profiles').value];if(!a)return;for(let p of ['mt','mc']){let c=a[p];for(let [k,v] of Object.entries({mode:c.transport,port:c.port,addr:c.address,host:c.host,tcpport:c.tcp_port,ch:c.channel}))$(p+k).value=v??'';modeUI(p)}notify('Profile loaded into form; save and restart to apply')};$('removeProfile').onclick=()=>{let a=profiles();delete a[$('profiles').value];localStorage.setItem(profileKey,JSON.stringify(a));refreshProfiles()};$('exportDiag').onclick=async()=>{try{let r=await fetch('/api/diagnostic-report');if(!r.ok)throw Error(r.status);let a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(await r.json(),null,2)],{type:'application/json'}));a.download='nexus-diagnostics.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){notify('Diagnostic export failed: '+e)}};poll();
 
 (()=>{
 'use strict';
