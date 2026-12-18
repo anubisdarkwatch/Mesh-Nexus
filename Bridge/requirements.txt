@@ -16,12 +16,17 @@ requests==2.34.2
 tabulate==0.9.0
 typing-extensions==4.16.0
 urllib3==2.8.1
-winrt-runtime==4.2.1
-winrt-windows-devices-bluetooth==4!10.0.28000.3231
-winrt-windows-devices-bluetooth-advertisement==4!10.0.28000.3231
-winrt-windows-devices-bluetooth-genericattributeprofile==4!10.0.28000.3231
-winrt-windows-devices-enumeration==4!10.0.28000.3231
-winrt-windows-devices-radios==4!10.0.28000.3231
-winrt-windows-foundation==4!10.0.28000.3231
-winrt-windows-foundation-collections==4!10.0.28000.3231
-winrt-windows-storage-streams==4!10.0.28000.3231
+winrt-runtime==4.2.1 ; sys_platform == "win32"
+winrt-windows-devices-bluetooth==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-windows-devices-bluetooth-advertisement==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-windows-devices-bluetooth-genericattributeprofile==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-windows-devices-enumeration==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-windows-devices-radios==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-windows-foundation==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-windows-foundation-collections==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-windows-storage-streams==4!10.0.28000.3231 ; sys_platform == "win32"
+dbus-fast==5.2.0 ; sys_platform == "linux"
+pyobjc-core==13.1 ; sys_platform == "darwin"
+pyobjc-framework-cocoa==13.1 ; sys_platform == "darwin"
+pyobjc-framework-corebluetooth==13.1 ; sys_platform == "darwin"
+pyobjc-framework-libdispatch==13.1 ; sys_platform == "darwin"

@@ -30,5 +30,31 @@ try:
  assert not a['enabled']
  assert json.load(u.urlopen(url+'/api/diagnostic-report'))['simulator']
  assert not Path('Bridge/history.sqlite3').exists()
+ def rejected(**kwargs):
+  from urllib.error import HTTPError
+  try: post(**kwargs)
+  except HTTPError as error:
+   assert error.code==400 and json.load(error)['error']
+  else: raise AssertionError('Expected refusal')
+ rejected(action='send',dest='both',text='old unreviewed send')
+ review=post(action='review',dest='both',text='MANUAL-04')
+ assert review['channels']=={'MT':0,'MC':0} and state()['manual']==[]
+ rejected(action='send',ticket=review['ticket'],text='changed')
+ receipt=post(action='send',ticket=review['ticket'])
+ assert receipt['ref']==review['ref'] and receipt['result']=={'MT':'Queued','MC':'Queued'}
+ rejected(action='send',ticket=review['ticket'])
+ time.sleep(.8)
+ a=state()
+ assert len(a['manual'])==1 and a['manual'][0]['result']=={'MT':'Simulated','MC':'Simulated'}
+ assert a['count']['Sent']==4 and a['count']['MT → MC']==a['count']['MC → MT']==1
+ report=json.load(u.urlopen(url+'/api/diagnostic-report'))
+ assert report['version']=='1.0.0-rc.1' and report['simulator']
+ assert 'MANUAL-04' not in str(report) and 'Test node' not in str(report)
+ assert not {'signals','events','nodes','config','manual'}.intersection(report)
+ for side in ('MT','MC'):
+  assert a['signals'][side] and report['health'][side]['tx']==2
+  assert report['health'][side]['rx_age'] is not None
+  assert report['health'][side]['connected_for'] is not None
+ print('PASS review, tamper rejection, single use, simulated MT/MC results, private diagnostics')
  print('PASS HTTP pause, both routes, duplicate, diagnostics and USB choices')
 finally:p.terminate();p.wait()

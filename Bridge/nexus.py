@@ -2,6 +2,9 @@ import platform, sys, importlib.metadata, os, sqlite3, csv, io, asyncio, json, t
 from collections import deque
 from contextlib import contextmanager, asynccontextmanager
 from pathlib import Path
+from usb_ports import normalize
+from health import Link
+from manual import Manual, READY, validate_text
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT=Path(__file__).resolve().parent
@@ -58,10 +61,10 @@ def network_endpoint(raw, protocol):
 def validate_settings(d, old):
     new={}
     for p in ('MT','MC'):
-        raw=d[p]; mode=raw.get('transport','usb'); port=raw.get('port','').strip().upper(); address=raw.get('address','').strip(); ch=raw['channel']
+        raw=d[p]; mode=raw.get('transport','usb'); port=raw.get('port','').strip(); address=raw.get('address','').strip(); ch=raw['channel']
         if mode not in ('usb','ble','tcp') or type(ch) is not int or not 0<=ch<=7: raise ValueError('Invalid transport or channel (0–7)')
-        if mode=='usb' and not re.fullmatch(r'COM[1-9][0-9]{0,3}',port): raise ValueError('Invalid COM port')
-        if mode=='ble' and not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}',address): raise ValueError('Select a Windows BLE address from the scan')
+        if mode=='usb': port=normalize(port)
+        if mode=='ble' and not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}',address): raise ValueError('Select a compatible BLE address. Use USB for this release candidate.')
         new[p]=dict(port=port,channel=ch,transport=mode,address=address.upper(),host=raw.get('host','').strip(),tcp_port=raw.get('tcp_port',4403 if p=='MT' else 5000))
         if mode=='tcp': new[p]['host'],new[p]['tcp_port']=network_endpoint(raw,p)
     a,b=new['MT'],new['MC']
@@ -99,17 +102,14 @@ async def open_mc(cfg):
 class Nexus:
     def __init__(self,cfg,sim=False):
         self.reconnect={p:threading.Event() for p in ("MT","MC")}; self.attempts={p:0 for p in self.reconnect}; self.cfg=cfg; self.sim=sim; self.enabled=False; self.lock=threading.RLock(); self.events=deque(maxlen=300); self.inbox=queue.Queue(maxsize=200); self.out={p:queue.Queue(maxsize=20) for p in ('MT','MC')}; self.status={p:'Simulator' if sim else 'Connecting' for p in self.out}; self.count={'MT → MC':0,'MC → MT':0,'Blocked':0,'Sent':0}; self.seen={}; self.last=0; self.stop=threading.Event(); self.epoch=0; self.started=time.monotonic(); self.nodes={}; self.rxcount={"MT":0,"MC":0}; self.retry={p:0 for p in self.out}; self.errors={p:"" for p in self.out}; self.activity={p:{"RX":0,"TX":0} for p in self.out}; self.traffic=deque(maxlen=3600); self.db=sqlite3.connect(":memory:" if sim else str(ROOT/"history.sqlite3"),check_same_thread=False); self.db.execute("CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, time TEXT, kind TEXT, text TEXT)"); self.db.commit()
+        self.manual=Manual(self)
+        self.links={p:Link(self.started,sim) for p in self.out}
         self.rf={p:{} for p in self.out}; self.mc_health_at=None; self.mt_health_at=None; self.mt_disconnects=0; self.mt_recoveries=0; self.mt_needs_recovery=False
     def mt_link_lost(self,reason):
         with self.lock:
             if self.status["MT"]=="Connected":
                 self.mt_disconnects+=1; self.mt_needs_recovery=True
             self.errors["MT"]=reason; self.state("MT","Disconnected")
-            dropped=0
-            while True:
-                try: self.out["MT"].get_nowait(); dropped+=1
-                except queue.Empty: break
-            if dropped: self.log("DROP",f"MT link lost; discarded {dropped} queued transmission(s)")
     def check_mt_ble(self,iface,lost):
         ok,reason=mt_ble_health(iface) if not lost.is_set() else (False,"Bluetooth disconnect event")
         with self.lock:
@@ -118,7 +118,7 @@ class Nexus:
         return ok
     def record_rf(self,p,rssi=None,snr=None):
         with self.lock:
-            values={k:v for k,v in [('rssi',rssi),('snr',snr)] if type(v) in (int,float) and abs(v)<1000}
+            values=self.links[p].sample(time.monotonic(),rssi,snr)
             if values: self.rf[p]=dict(values,time=time.strftime('%H:%M:%S'))
     def log(self,kind,text):
         with self.lock:
@@ -130,9 +130,21 @@ class Nexus:
         print(kind,text,flush=True)
     def state(self,p,s):
         with self.lock:
-            if self.status[p]!=s: self.status[p]=s; self.log(p,s)
+            if self.status[p]==s: return
+            self.links[p].transition(self.status[p],s,time.monotonic())
+            if self.status[p] in READY:
+                self.manual.sessions[p]+=1
+                dropped=0
+                while True:
+                    try: item=self.out[p].get_nowait()
+                    except queue.Empty: break
+                    self.manual.mark(p,item,'Not sent')
+                    dropped+=1
+                if dropped: self.log('DROP',f'{p} link changed. Discarded {dropped} queued transmission(s)')
+            self.status[p]=s
+            self.log(p,s)
     def connection(self,p):
-        with self.lock: self.retry[p]=0; self.attempts[p]+=1; self.state(p,'Connecting')
+        with self.lock: self.links[p].opens+=1; self.retry[p]=0; self.attempts[p]+=1; self.state(p,'Connecting')
     def retrying(self,p):
         with self.lock: self.retry[p]=time.monotonic()+retry_delay(self.attempts[p]); self.state(p,'Reconnecting')
     def connected(self,p):
@@ -154,15 +166,20 @@ class Nexus:
         while not self.stop.is_set() and not self.reconnect[p].is_set() and time.monotonic()<self.retry[p]:
             await asyncio.sleep(.2)
     def connection_error(self,p,e):
-        with self.lock: self.errors[p]=str(e); self.log('ERROR',p+': '+str(e))
+        with self.lock: self.links[p].errors+=1; self.errors[p]=str(e); self.log('ERROR',p+': '+str(e))
     def telemetry(self):
         now=time.monotonic(); bins={p:[0]*12 for p in self.out}
         for t,p,d in self.traffic:
             age=int((now-t)//5)
             if 0<=age<12: bins[p][11-age]+=1
-        return dict(retry={p:max(0,int(v-now+0.999)) for p,v in self.retry.items()},errors=dict(self.errors),attempts=dict(self.attempts),activity={p:{d:bool(t and now-t<3) for d,t in a.items()} for p,a in self.activity.items()},traffic=bins,rf=dict(self.rf),mc_health_at=self.mc_health_at,mt_health_at=self.mt_health_at,mt_disconnects=self.mt_disconnects,mt_recoveries=self.mt_recoveries)
+        return dict(health={p:link.summary(now) for p,link in self.links.items()},
+                    signals={p:link.history(now) for p,link in self.links.items()},
+                    retry={p:max(0,int(v-now+0.999)) for p,v in self.retry.items()},errors=dict(self.errors),attempts=dict(self.attempts),activity={p:{d:bool(t and now-t<3) for d,t in a.items()} for p,a in self.activity.items()},traffic=bins,rf=dict(self.rf),mc_health_at=self.mc_health_at,mt_health_at=self.mt_health_at,mt_disconnects=self.mt_disconnects,mt_recoveries=self.mt_recoveries)
+    def directory(self):
+        now=time.monotonic()
+        return [dict(row,age=max(0,int(now-seen))) for seen,row in reversed(self.nodes.values())]
     def snapshot(self):
-        with self.lock: return dict(status=dict(self.status),count=dict(self.count),events=list(self.events),enabled=self.enabled,sim=self.sim,config=self.cfg, nodes=list(self.nodes.values()), rx=dict(self.rxcount), queued=sum(q.qsize() for q in self.out.values()), uptime=int(time.monotonic()-self.started), **self.telemetry())
+        with self.lock: return dict(manual=self.manual.recent(),status=dict(self.status),count=dict(self.count),events=list(self.events),enabled=self.enabled,sim=self.sim,config=self.cfg, nodes=self.directory(), rx=dict(self.rxcount), queued=sum(q.qsize() for q in self.out.values()), uptime=int(time.monotonic()-self.started), **self.telemetry())
     def receive(self,p,ch,sender,text,key=None):
         if not isinstance(text,str) or not text.strip(): return
         try: self.inbox.put_nowait((p,ch,sender,text,key))
@@ -177,7 +194,12 @@ class Nexus:
     def process(self,p,ch,sender,text,key=None):
         with self.lock:
             self.rxcount[p]+=1
-            self.nodes[(p,str(sender))]={'network':p,'name':str(sender),'channel':ch,'last':time.strftime('%H:%M:%S')}
+            now=time.monotonic()
+            self.links[p].last_rx=now
+            ident=(p,str(sender),ch)
+            _,previous=self.nodes.pop(ident,(None,{}))
+            self.nodes[ident]=(now,dict(network=p,name=str(sender),channel=ch,
+                last=time.strftime('%H:%M:%S'),count=previous.get('count',0)+1))
             if len(self.nodes)>500: self.nodes.pop(next(iter(self.nodes)))
         if ch!=self.cfg[p]['channel']:
             self.log('FILTER',f'{p} RX on channel {ch}; configured channel {self.cfg[p]["channel"]}'); return
@@ -194,10 +216,13 @@ class Nexus:
             dest='MC' if p=='MT' else 'MT'; route=p+' → '+dest
             if self.enqueue(dest,fit(f'{MARK}{p}] {fit(str(sender),32)}: {text}'),route): self.last=now
     def valid(self,item):
-        text,route,epoch,created=item
+        text,route,epoch,created=item[:4]
         with self.lock: return time.monotonic()-created<60 and (not route or (self.enabled and self.epoch==epoch))
     def sent(self,p,item):
         with self.lock:
+            self.manual.mark(p,item,'Simulated' if self.sim else 'Submitted')
+            self.links[p].last_tx=time.monotonic()
+            self.links[p].tx+=1
             self.count['Sent']+=1
             if item[1]: self.count[item[1]]+=1
             self.log(p+' TX',item[0]+' (submitted; delivery unconfirmed)')
@@ -211,8 +236,7 @@ class Nexus:
             for p,q in self.out.items():
                 try: item=q.get_nowait()
                 except queue.Empty: continue
-                if self.valid(item): self.sent(p,item)
-                else: self.log('DROP','Expired or paused relay')
+                if self.manual.begin(p,item): self.sent(p,item)
     def mt_ble_worker(self):
         import multiprocessing as mp
         from mt_session import run_session, dispose_session
@@ -259,7 +283,7 @@ class Nexus:
                     if now<next_send: continue
                     try: item=self.out['MT'].get_nowait()
                     except queue.Empty: continue
-                    if not self.valid(item): self.log('DROP','Expired or paused relay'); continue
+                    if not self.manual.begin('MT',item): continue
                     pending=item; send_deadline=now+25; pipe.send(('send',item[0]))
             except Exception as e:
                 self.connection_error('MT',e)
@@ -267,7 +291,9 @@ class Nexus:
             finally:
                 if ready and self.status['MT']=='Connected': self.mt_link_lost('MT session ended')
                 self.state('MT','Disconnected')
-                if pending is not None: self.log('DROP','MT transmission interrupted; delivery uncertain; not replayed')
+                if pending is not None:
+                    self.manual.mark('MT',pending,'Unconfirmed')
+                    self.log('DROP','MT transmission interrupted. Delivery uncertain. No retry.')
                 try:
                     if child is not None: child.close()
                     if proc is not None and proc.pid is not None:
@@ -313,15 +339,18 @@ class Nexus:
                         next_health=time.monotonic()+MT_HEALTH_INTERVAL
                     try: item=self.out['MT'].get(timeout=.3)
                     except queue.Empty: continue
-                    if not self.valid(item): self.log('DROP','Expired or paused relay'); continue
+                    if not self.manual.begin('MT',item,lost.is_set()): continue
                     if ble and not self.check_mt_ble(iface,lost):
+                        self.manual.mark('MT',item,'Not sent')
                         self.log('DROP','MT disconnected before transmission'); break
                     try:
                         iface.sendText(item[0],channelIndex=self.cfg['MT']['channel'])
                         if ble and not self.check_mt_ble(iface,lost):
+                            self.manual.mark('MT',item,'Unconfirmed')
                             self.log('ERROR','MT link lost during send; submission uncertain'); break
                         self.sent('MT',item)
                     except Exception as e:
+                        self.manual.mark('MT',item,'Unconfirmed')
                         if ble: self.mt_link_lost('Bluetooth send failed: '+str(e))
                         self.log('ERROR','MT send failed: '+str(e)); raise
                     self.stop.wait(2)
@@ -364,19 +393,20 @@ class Nexus:
                         next_health=time.monotonic()+5
                     try: item=self.out['MC'].get_nowait()
                     except queue.Empty: await asyncio.sleep(.2); continue
-                    if not self.valid(item): self.log('DROP','Expired or paused relay'); continue
-                    result=await asyncio.wait_for(mc.commands.send_chan_msg(self.cfg['MC']['channel'],item[0]),20)
+                    if not self.manual.begin('MC',item,lost.is_set()): continue
+                    try:
+                        result=await asyncio.wait_for(mc.commands.send_chan_msg(self.cfg['MC']['channel'],item[0]),20)
+                    except (Exception,asyncio.CancelledError):
+                        self.manual.mark('MC',item,'Unconfirmed')
+                        raise
                     if result and result.type in (EventType.OK,getattr(EventType,'MSG_OK',EventType.OK)): self.sent('MC',item)
-                    else: self.log('ERROR','MC send not confirmed: '+str(result))
+                    else:
+                        self.manual.mark('MC',item,'Unconfirmed')
+                        self.log('ERROR','MC send not confirmed: '+str(result))
                     await asyncio.sleep(2)
             except Exception as e: self.connection_error('MC',e)
             finally:
                 self.state('MC','Disconnected')
-                if self.cfg['MC'].get('transport')=='tcp':
-                    with self.lock:
-                        while True:
-                            try: self.out['MC'].get_nowait()
-                            except queue.Empty: break
                 if mc:
                     try: await asyncio.wait_for(mc.disconnect(),5)
                     except Exception: pass
@@ -420,7 +450,7 @@ def main():
                 for package in ('meshtastic','meshcore','bleak','pycryptodome'):
                     try: versions[package]=importlib.metadata.version(package)
                     except importlib.metadata.PackageNotFoundError: versions[package]='not installed'
-                return self.reply(dict(version='0.4.5-beta.1',simulator=n.sim,platform=platform.system(),os_release=platform.release(),python=platform.python_version(),packages=versions,status=state['status'],transport={p:state['config'][p].get('transport','usb') for p in ('MT','MC')},uptime=state['uptime'],count=state['count'],attempts=state['attempts'],mt_disconnects=state['mt_disconnects'],mt_recoveries=state['mt_recoveries'],mt_health_at=state['mt_health_at'],mc_health_at=state['mc_health_at'],rf=state['rf']))
+                return self.reply(dict(version='1.0.0-rc.1',simulator=n.sim,platform=platform.system(),os_release=platform.release(),python=platform.python_version(),packages=versions,health=state['health'],status=state['status'],transport={p:state['config'][p].get('transport','usb') for p in ('MT','MC')},uptime=state['uptime'],count=state['count'],attempts=state['attempts'],mt_disconnects=state['mt_disconnects'],mt_recoveries=state['mt_recoveries'],mt_health_at=state['mt_health_at'],mc_health_at=state['mc_health_at'],rf=state['rf']))
             self.reply({},404)
         def do_POST(self):
             if self.headers.get('Host')!='127.0.0.1:8765' or self.headers.get('X-Nexus-Token')!=token: return self.reply({},403)
@@ -450,16 +480,21 @@ def main():
                         try: return self.reply({'devices':asyncio.run(asyncio.wait_for(scan_ble(),25))})
                         finally: BLE_GATE.release()
                     finally: scan_lock.release()
-                elif action in ('send','inject'):
+                elif action=='review':
+                    return self.reply(n.manual.review(d.get('dest'),d.get('text')))
+                elif action=='send':
+                    if set(d)!={'action','ticket'}:
+                        raise ValueError('Review the message and destinations before sending.')
+                    return self.reply(n.manual.confirm(d['ticket']))
+                elif action=='inject':
                     text=d['text']; dest=d['dest']
-                    if not isinstance(text,str) or not text.strip() or len(text.encode())>120: raise ValueError('Use 1–120 UTF-8 bytes')
-                    if dest not in ('MT','MC','both'): raise ValueError('Invalid destination')
-                    if action=='inject':
-                        if not n.sim or dest=='both': raise ValueError('Simulator only')
-                        n.receive(dest,cfg[dest]['channel'],'Test node',text)
-                    else:
-                        results=[n.enqueue(p,fit('[NEXUS LOCAL] '+text)) for p in (('MT','MC') if dest=='both' else (dest,))]
-                        if not all(results): raise ValueError('One or more queues rejected message; see log')
+                    validate_text(text)
+                    if not n.sim or dest not in ('MT','MC'): raise ValueError('Simulator only')
+                    # Generated readings exist only in the simulator.
+                    index=n.rxcount[dest] % 6
+                    if dest=='MT': n.record_rf(dest,(-72,-69,-82,-76,-74,-80)[index],(7.5,8,4,6,5,4.5)[index])
+                    else: n.record_rf(dest,(-102,-96,-97,-107,-104,-92)[index],(1.5,3,4,-3,-2,5)[index])
+                    n.receive(dest,cfg[dest]['channel'],'Test node',text)
                 else: raise ValueError('Unknown action')
                 self.reply({'ok':True})
             except Exception as e: self.reply({'error':str(e)},400)
