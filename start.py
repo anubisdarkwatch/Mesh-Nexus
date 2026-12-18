@@ -36,7 +36,7 @@ def usb():
     from serial.tools import list_ports
     import nexus
     path=app/'config.json'
-    cfg=json.loads((path if path.exists() else app/'config.example.json').read_text())
+    cfg=json.loads((path if path.exists() else app/'config.example.json').read_text(encoding='utf-8'))
     print('Close serial monitors, other apps and web clients using the radios. Q cancels.')
     print('Connect only your two gateway radios. Press Enter to refresh the port list.')
     while True:
@@ -51,7 +51,7 @@ def usb():
     print('Mapped messages are stored locally in plaintext. Keep this folder private.')
     if inputs('Type START to save these settings and connect')!='START':return
     available()
-    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(new,indent=2));tmp.replace(path)
+    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(new,indent=2),encoding='utf-8');tmp.replace(path)
     run([sys.executable,'nexus.py'])
 def main():
     if sys.version_info[:2] not in [(3,11),(3,12)]:raise ValueError('Use Python 3.11 or 3.12 for this beta.')

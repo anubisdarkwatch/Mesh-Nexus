@@ -1,8 +1,10 @@
 import unittest
-from nexus import Nexus,fit
+from nexus import Nexus,fit,validate_settings
 class Tests(unittest.TestCase):
     def setUp(self):
         self.n=Nexus({'MT':{'channel':1},'MC':{'channel':1},'relay_interval_seconds':5},True)
+    def tearDown(self):
+        self.n.close()
     def test_paused(self):
         self.n.process('MT',1,'a','hello',1); self.assertTrue(self.n.out['MC'].empty())
     def test_both_directions(self):
@@ -18,4 +20,10 @@ class Tests(unittest.TestCase):
     def test_pause_invalidates_queue(self):
         self.n.toggle(True); self.n.process('MT',1,'a','hello',1); item=self.n.out['MC'].get_nowait(); self.n.toggle(False); self.assertFalse(self.n.valid(item))
     def test_utf8(self): self.assertLessEqual(len(fit('🐕'*100).encode()),140)
+    def test_validate_null_fields(self):
+        old={'MT':{'port':'COM7','channel':0},'MC':{'port':'COM8','channel':0},'relay_interval_seconds':5}
+        self.assertRaises(ValueError,validate_settings,{'MT':{'port':None,'channel':0},'MC':{'port':'COM8','channel':0}},old)
+        self.assertRaises(ValueError,validate_settings,'bad',old)
+    def test_close_idempotent(self):
+        self.n.close(); self.n.close(); self.assertIsNone(self.n.db)
 if __name__=='__main__': unittest.main()

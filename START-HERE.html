@@ -1,35 +1,278 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mesh Nexus | Windows beta 01</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesh Nexus | Windows Beta 01</title>
+<link rel="icon" href="Bridge/nexus.ico">
 <style>
-@font-face{font-family:orb;src:url(Bridge/Orbitron.ttf)}@font-face{font-family:jak;src:url(Bridge/PlusJakartaSans.ttf)}
-*{box-sizing:border-box}body{max-width:980px;margin:auto;background:#0a0c12;color:#f2f3f9;font:16px/1.65 jak,Arial,sans-serif;padding:28px}header{display:flex;align-items:center;gap:22px;border-bottom:2px solid #ff4159;padding-bottom:20px}header img{width:108px}h1,h2{font-family:orb,sans-serif;margin:0;line-height:1.35}h1{font-size:clamp(23px,5vw,48px)}h1 span,.red{color:#ff5867}small{font:bold 13px monospace;letter-spacing:2px;color:#ff8b95}h2{font-size:21px;margin-top:32px}p,li{color:#c9d2e4}strong,b{color:white}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px}article,details{background:#151923;padding:17px 20px;border-radius:10px;margin:10px 0}article b{display:block;font:800 20px orb;color:#6ef3c9;margin-bottom:7px}article:nth-child(2) b{color:#93caff}article:nth-child(3) b{color:#fcb677}li{padding:4px}code{color:#85decf;background:#161f2a;padding:3px 5px}button,select,textarea{font:inherit;border:1px solid #3b4b64;border-radius:6px;color:white;background:#131a27;padding:9px}label{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #242b38;gap:12px;padding:10px 0}select{min-width:119px}textarea{display:block;width:100%;margin:14px 0}button{cursor:pointer;background:#ff5367;color:#130510;font-weight:800;padding:12px 20px}summary{cursor:pointer;color:#85decf;font-weight:700}a{color:#93caff}footer{color:#aab2cd;margin:26px 0}
+@font-face{font-family:orb;src:url(Bridge/Orbitron.ttf);font-display:swap}
+@font-face{font-family:jak;src:url(Bridge/PlusJakartaSans.ttf);font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#07060a;
+  --surface:rgba(20,12,18,.88);
+  --surface-2:rgba(13,10,16,.94);
+  --line:rgba(255,82,97,.26);
+  --red:#ff4e62;
+  --gold:#e8be76;
+  --mt:#62f5a4;
+  --mc:#c4a0ff;
+  --ink:#f4eef2;
+  --muted:#c1b3bc;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:28px 18px 52px;
+  background:radial-gradient(ellipse 85% 45% at 80% -8%,#2c0914 0%,#0c070d 48%,var(--bg) 100%);
+  color:var(--ink);
+  font:15.5px/1.68 jak,system-ui,-apple-system,sans-serif;
+}
+.wrap{max-width:1000px;margin:auto}
+header{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:24px;
+  padding:28px 30px;
+  border-radius:20px;
+  border:1px solid rgba(255,82,97,.45);
+  background:linear-gradient(90deg,rgba(8,5,9,.95) 0%,rgba(12,6,11,.8) 44%,rgba(14,7,12,.24) 70%,rgba(10,5,9,.1) 100%),url(Bridge/header-art.jpg) right 34%/cover no-repeat;
+  box-shadow:0 16px 46px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.08);
+  overflow:hidden;
+}
+header::after{
+  content:'';
+  position:absolute;
+  left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--gold) 45%,transparent 92%);
+}
+header img{
+  width:110px;height:110px;flex:none;
+  border-radius:22px;
+  border:1px solid rgba(255,95,110,.55);
+  box-shadow:0 0 28px rgba(235,34,62,.5),0 8px 20px rgba(0,0,0,.6);
+}
+small{font:700 12px/1.4 orb,monospace;letter-spacing:2.2px;color:var(--gold)}
+h1,h2{font-family:orb,sans-serif;margin:0;line-height:1.25}
+h1{font-size:clamp(26px,4.8vw,46px);margin:4px 0 6px;letter-spacing:2.5px}
+h1 span,.red{color:var(--red)}
+.sub{color:#e0ced4;font-weight:600;letter-spacing:.3px}
+.lead{
+  margin:18px 0;
+  padding:18px 22px;
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(28,15,22,.88),rgba(13,10,16,.94));
+  border:1px solid var(--line);
+  border-left:3px solid var(--red);
+  color:#d9cdd5;
+}
+strong,b{color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 10px}
+article{
+  position:relative;
+  background:linear-gradient(155deg,var(--surface),var(--surface-2));
+  border:1px solid var(--line);
+  border-top:2px solid var(--mt);
+  border-radius:16px;
+  padding:18px 20px;
+  box-shadow:0 10px 28px rgba(0,0,0,.38);
+}
+article:nth-child(2){border-top-color:var(--mc)}
+article:nth-child(3){border-top-color:var(--gold)}
+article b{display:block;font:800 19px orb,sans-serif;color:var(--mt);margin-bottom:8px;letter-spacing:.5px}
+article:nth-child(2) b{color:var(--mc)}
+article:nth-child(3) b{color:var(--gold)}
+.card{
+  margin:22px 0;
+  padding:22px 24px;
+  border-radius:18px;
+  background:linear-gradient(155deg,var(--surface),var(--surface-2));
+  border:1px solid var(--line);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+h2{
+  display:flex;align-items:center;gap:12px;
+  font-size:18px;letter-spacing:1.2px;margin:0 0 14px;color:#fff;
+}
+.step-num{
+  display:inline-grid;place-items:center;
+  min-width:34px;height:30px;padding:0 8px;
+  border-radius:8px;
+  background:rgba(255,78,98,.18);
+  border:1px solid rgba(255,78,98,.5);
+  color:var(--red);
+  font:800 13px orb,monospace;
+}
+p,li{color:var(--muted)}
+ol{padding-left:20px;margin:12px 0 0}
+li{padding:6px 0}
+code{
+  color:#8ff5d4;
+  background:rgba(24,42,38,.78);
+  border:1px solid rgba(98,245,164,.25);
+  border-radius:6px;
+  padding:2px 7px;
+  font-family:ui-monospace,Consolas,monospace;
+  font-size:.92em;
+}
+details{
+  margin-top:16px;
+  background:rgba(10,8,14,.72);
+  border:1px solid rgba(255,82,97,.25);
+  border-radius:12px;
+  padding:14px 18px;
+}
+summary{cursor:pointer;color:var(--gold);font-weight:700;letter-spacing:.3px}
+.tally{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin:14px 0 10px;
+}
+.pill{
+  padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#ddd;
+  font-variant-numeric:tabular-nums;
+}
+.pill.pass{border-color:rgba(98,245,164,.45);color:var(--mt);background:rgba(98,245,164,.1)}
+.pill.fail{border-color:rgba(255,82,97,.5);color:var(--red);background:rgba(255,82,97,.12)}
+.pill.blocked{border-color:rgba(232,190,118,.45);color:var(--gold);background:rgba(232,190,118,.1)}
+label{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  gap:14px;padding:11px 4px;color:var(--ink);
+}
+button,select,textarea{
+  font:inherit;
+  border:1px solid rgba(255,82,97,.42);
+  border-radius:10px;
+  color:#fff;
+  background:#140d15;
+  padding:9px 12px;
+}
+select{min-width:132px;font-weight:700}
+textarea{display:block;width:100%;margin:16px 0;resize:vertical}
+button{
+  cursor:pointer;
+  background:linear-gradient(145deg,#e0384c,#8f1827);
+  border-color:#ff6a7b;
+  color:#fff;
+  font-weight:800;
+  padding:12px 22px;
+  letter-spacing:.4px;
+  box-shadow:0 6px 20px rgba(224,56,76,.35);
+  transition:transform .14s ease,box-shadow .18s ease;
+}
+button:hover{box-shadow:0 8px 26px rgba(238,66,86,.5);transform:translateY(-1px)}
+a{color:#9fd3ff}
+footer{
+  text-align:center;
+  color:#a89aa4;
+  margin:30px 0 0;
+  padding-top:18px;
+  border-top:1px solid rgba(255,82,97,.2);
+  font-size:13px;
+}
+@media(max-width:640px){
+  header{flex-direction:column;text-align:center;padding:22px 18px}
+  header img{width:88px;height:88px}
+  .card{padding:18px 16px}
+  label{flex-direction:column;align-items:flex-start}
+  select{width:100%}
+}
 </style>
-<header><img src="Bridge/nexus-logo.png" alt=""><div><small>ANUBIS DARKWATCH &nbsp; / &nbsp; WINDOWS BETA 01</small><h1>Mesh <span>Nexus</span></h1>Tester guide &amp; local test card</div></header>
-<p><strong>The Windows PC is the bridge.</strong> It reads channel text on one network and submits a marked copy to the other. Each side uses its own dedicated radio. NEXUS GO is an optional passive monitor and plays no part in forwarding.</p>
-<section><article><b>0 radios</b>Try both directions with the simulator. No live traffic or radio packages.</article><article><b>2 radios</b>Connect one Meshtastic node and one MeshCore USB Companion to the same PC. Check both host connections.</article><article><b>4 radios</b>Add one independent node per network. Verify delivery in both directions. Friends can supply these two nodes.</article></section>
-<h2>01 &nbsp; Start on Windows</h2>
-<p>Use a Windows 10 or 11 x64 PC, a current browser, and <a href="https://www.python.org/downloads/windows/">Python 3.12 or 3.11 x64</a> with the Python launcher or PATH enabled. Extract the complete ZIP to a new writable local folder. Keep the Bridge subfolder beside this page. Run <strong>Start Beta.bat</strong>. If your machine restricts batch files, use the permitted Python launcher with <code>py -3.12 start.py</code> in this folder. Keep Windows security enabled.</p>
-<ol><li>Choose <b>1</b> for the simulator. The console must stay open. Use <a href="http://127.0.0.1:8765/">127.0.0.1:8765</a> if the dashboard does not open. Confirm both cards show Simulator and the bridge starts paused.</li>
-<li>Type <code>PAUSE-01</code> and click <b>Simulate MT RX</b>. Check for MT RX without a matching MC TX. Click <b>Enable forwarding</b>.</li>
-<li>Replace the text with <code>SIM-A-02</code> and click <b>Simulate MT RX</b>. Expect a MeshCore submission marked <code>[NEXUS MT]</code>. Wait at least six seconds. Replace the text with <code>SIM-B-03</code> and click <b>Simulate MC RX</b>. Check for <code>[NEXUS MC]</code> on MT. Repeat that exact MC input once. Look for a duplicate block.</li>
-<li>Pause forwarding. Close the console with Ctrl+C and close the old browser tab before launching another session. Simulator history stays in memory.</li></ol>
-<h2>02 &nbsp; Connect the shared lab</h2>
-<p><b>One bridge operator per pair of channels.</b> Helpers run only their native apps on the independent nodes. Use dedicated, opt-in test channels. Everyone should know that text and displayed sender names cross networks. The Windows app reads and stores plaintext. Avoid personal information and public/default channels.</p>
-<ol><li>On the MT side, use a radio running Meshtastic with serial API access. On the MC side, use MeshCore <b>USB Companion</b> firmware. Keep appropriate antennas attached. Neither gateway should be flashed with NEXUS GO. Use native clients to configure the correct local region, radio settings, and a private test channel on each side. Within each network, the independent tester and its gateway must share radio and channel settings. Channel keys stay on the radios. The MT and MC slot numbers can differ.</li>
-<li>Use two USB data cables. Identify each COM port by connecting one board at a time and checking Device Manager. Close phone, web, serial and desktop clients attached to those gateway radios. Run <b>Start Beta.bat</b> and choose <b>2</b>. The first live run needs internet for Python packages and creates a local .venv.</li>
-<li>Enter <b>SET</b>. Map MT and MC to different listed ports and enter each gateway's existing numeric channel slot, 0 to 7. Verify the summary and enter <b>START</b>. This launcher asks again on each live run. Dashboard connection settings are superseded by this USB setup. Confirm both cards say Connected. The app starts paused. Manual Send can still transmit.</li>
-<li>While paused, send a unique channel text from each helper node. Check the corresponding RX entries and no relayed TX. Resolve FILTER by checking the channel slot. With no helper nodes, stop after checking both connections. Mark the remaining tests as untested.</li>
-<li>Enable forwarding. Have the MT helper send <code>LAB-A-01</code>. The MC helper should see that text once with the MT marker. Wait at least six seconds after the relay and send <code>LAB-B-02</code> from the MC helper. Confirm the MT helper receives the MC marker once. A TX entry alone cannot confirm over-the-air delivery.</li>
-<li>Pause forwarding, repeat with fresh text and check that relaying stops. While paused disconnect one gateway, then reconnect to the same port. Check recovery. If its port changed, restart setup. Pause before leaving the lab. Closing the browser does not stop forwarding.</li></ol>
-<details><summary>Troubleshooting, limitations and cleanup</summary><p>Use one instance on this PC. A busy port 8765 usually means an earlier console is running. Missing COM ports suggest cables, USB drivers or firmware. For access denied, close other clients. For a blocked dependency, ask the PC administrator or use simulator mode. Use a fresh extraction if you move the folder after setup.</p><p>One channel per network. Broadcast channel text only. A relay can be shortened to 140 UTF-8 bytes. The shared five-second limit drops rapid messages. Duplicate suppression lasts up to five minutes. Relay markers prevent loops. If a link drops while active, forwarding can resume on reconnect. The dashboard's other transports are outside this USB beta.</p><p>When finished, stop the console. The Bridge folder may hold history.sqlite3, device settings and plaintext messages. Keep it private. To remove the beta, archive anything needed privately and delete the extracted folder. Never redistribute a used folder.</p></details>
-<h2>03 &nbsp; Send a test result</h2>
-<p>Only mark what you observed. The form creates a local text file. It sends nothing automatically. Save before closing this page. Send the reviewed file to the organizer privately.</p>
-<div id="checks"></div>
-<textarea rows=4 maxlength=1200 id=notes aria-label="Reproduction notes" placeholder="Optional: board models, firmware versions, Windows and Python versions, steps, expected and actual behavior. Omit message contents, locations, identifiers and secrets."></textarea>
-<button id=save>Save feedback .txt</button>
-<p>For a connection issue, optionally review <b>Diagnostics → Download diagnostic report</b> before sharing it. Never send config.json, database files, exported conversations, channel keys or personal details.</p>
-<footer>ANUBIS DARKWATCH &nbsp; / &nbsp; Mesh Nexus 0.4.5 • Beta 01<br>Bridge concept inspired by <a href="https://github.com/AkitaEngineering/Akita-Meshtastic-Meshcore-Bridge">Akita Engineering</a>. This test kit runs locally.</footer>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="Bridge/nexus-logo.png" alt="Mesh Nexus emblem">
+  <div>
+    <small>ANUBIS DARKWATCH &nbsp;//&nbsp; WINDOWS BETA 01</small>
+    <h1>MESH <span>NEXUS</span></h1>
+    <div class="sub">Tester guide &amp; local verification card</div>
+  </div>
+</header>
+
+<p class="lead"><strong>The Windows PC is the bridge.</strong> It reads channel text on one network and submits a marked copy to the other. Each side uses its own dedicated radio. NEXUS GO is an optional passive monitor and plays no part in forwarding.</p>
+
+<section class="tiers" aria-label="Radio test setups">
+  <article><b>0 RADIOS</b>Try both directions with the simulator. No live traffic or radio packages.</article>
+  <article><b>2 RADIOS</b>Connect one Meshtastic node and one MeshCore USB Companion to the same PC. Check both host connections.</article>
+  <article><b>4 RADIOS</b>Add one independent node per network. Verify delivery in both directions. Friends can supply these two nodes.</article>
+</section>
+
+<section class="card">
+  <h2><span class="step-num">01</span> Start on Windows</h2>
+  <p>Use a Windows 10 or 11 x64 PC, a current browser, and <a href="https://www.python.org/downloads/windows/">Python 3.12 or 3.11 x64</a> with the Python launcher or PATH enabled. Extract the complete ZIP to a new writable local folder. Keep the Bridge subfolder beside this page. Run <strong>Start Beta.bat</strong>. If your machine restricts batch files, use the permitted Python launcher with <code>py -3.12 start.py</code> in this folder. Keep Windows security enabled.</p>
+  <ol>
+    <li>Choose <b>1</b> for the simulator. The console must stay open. Use <a href="http://127.0.0.1:8765/">127.0.0.1:8765</a> if the dashboard does not open. Confirm both cards show Simulator and the bridge starts paused.</li>
+    <li>Type <code>PAUSE-01</code> and click <b>Simulate MT RX</b>. Check for MT RX without a matching MC TX. Click <b>Enable forwarding</b>.</li>
+    <li>Replace the text with <code>SIM-A-02</code> and click <b>Simulate MT RX</b>. Expect a MeshCore submission marked <code>[NEXUS MT]</code>. Wait at least six seconds. Replace the text with <code>SIM-B-03</code> and click <b>Simulate MC RX</b>. Check for <code>[NEXUS MC]</code> on MT. Repeat that exact MC input once. Look for a duplicate block.</li>
+    <li>Pause forwarding. Close the console with Ctrl+C and close the old browser tab before launching another session. Simulator history stays in memory.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2><span class="step-num">02</span> Connect the shared lab</h2>
+  <p><b>One bridge operator per pair of channels.</b> Helpers run only their native apps on the independent nodes. Use dedicated, opt-in test channels. Everyone should know that text and displayed sender names cross networks. The Windows app reads and stores plaintext. Avoid personal information and public/default channels.</p>
+  <ol>
+    <li>On the MT side, use a radio running Meshtastic with serial API access. On the MC side, use MeshCore <b>USB Companion</b> firmware. Keep appropriate antennas attached. Neither gateway should be flashed with NEXUS GO. Use native clients to configure the correct local region, radio settings, and a private test channel on each side. Within each network, the independent tester and its gateway must share radio and channel settings. Channel keys stay on the radios. The MT and MC slot numbers can differ.</li>
+    <li>Use two USB data cables. Identify each COM port by connecting one board at a time and checking Device Manager. Close phone, web, serial and desktop clients attached to those gateway radios. Run <b>Start Beta.bat</b> and choose <b>2</b>. The first live run needs internet for Python packages and creates a local .venv.</li>
+    <li>Enter <b>SET</b>. Map MT and MC to different listed ports and enter each gateway's existing numeric channel slot, 0 to 7. Verify the summary and enter <b>START</b>. This launcher asks again on each live run. Dashboard connection settings are superseded by this USB setup. Confirm both cards say Connected. The app starts paused. Manual Send can still transmit.</li>
+    <li>While paused, send a unique channel text from each helper node. Check the corresponding RX entries and no relayed TX. Resolve FILTER by checking the channel slot. With no helper nodes, stop after checking both connections. Mark the remaining tests as untested.</li>
+    <li>Enable forwarding. Have the MT helper send <code>LAB-A-01</code>. The MC helper should see that text once with the MT marker. Wait at least six seconds after the relay and send <code>LAB-B-02</code> from the MC helper. Confirm the MT helper receives the MC marker once. A TX entry alone cannot confirm over-the-air delivery.</li>
+    <li>Pause forwarding, repeat with fresh text and check that relaying stops. While paused disconnect one gateway, then reconnect to the same port. Check recovery. If its port changed, restart setup. Pause before leaving the lab. Closing the browser does not stop forwarding.</li>
+  </ol>
+  <details>
+    <summary>Troubleshooting, limitations and cleanup</summary>
+    <p>Use one instance on this PC. A busy port 8765 usually means an earlier console is running. Missing COM ports suggest cables, USB drivers or firmware. For access denied, close other clients. For a blocked dependency, ask the PC administrator or use simulator mode. Use a fresh extraction if you move the folder after setup.</p>
+    <p>One channel per network. Broadcast channel text only. A relay can be shortened to 140 UTF-8 bytes. The shared five-second limit drops rapid messages. Duplicate suppression lasts up to five minutes. Relay markers prevent loops. If a link drops while active, forwarding can resume on reconnect. The dashboard's other transports are outside this USB beta.</p>
+    <p>When finished, stop the console. The Bridge folder may hold history.sqlite3, device settings and plaintext messages. Keep it private. To remove the beta, archive anything needed privately and delete the extracted folder. Never redistribute a used folder.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2><span class="step-num">03</span> Send a test result</h2>
+  <p>Only mark what you observed. The form creates a local text file. It sends nothing automatically. Save before closing this page. Send the reviewed file to the organizer privately.</p>
+  <div class="tally" id="tally" aria-live="polite"></div>
+  <div id="checks"></div>
+  <textarea rows="4" maxlength="1200" id="notes" aria-label="Reproduction notes" placeholder="Optional: board models, firmware versions, Windows and Python versions, steps, expected and actual behavior. Omit message contents, locations, identifiers and secrets."></textarea>
+  <button type="button" id="save">Save feedback .txt</button>
+  <p>For a connection issue, optionally review <b>Diagnostics → Download diagnostic report</b> before sharing it. Never send config.json, database files, exported conversations, channel keys or personal details.</p>
+</section>
+
+<footer>ANUBIS DARKWATCH &nbsp;//&nbsp; Mesh Nexus 0.4.5 · Beta 01<br>Bridge concept inspired by <a href="https://github.com/AkitaEngineering/Akita-Meshtastic-Meshcore-Bridge">Akita Engineering</a>. This test kit runs locally.</footer>
+</div>
 <script>
 const tests=['Simulator opens paused','Simulator forwards both ways','Simulator blocks duplicate','Both USB gateways connect','Paused RX stays local','MT helper to MC helper delivered once','MC helper to MT helper delivered once','Pause stops relaying','Gateway reconnects'];
-const fields=tests.map(t=>{const l=document.createElement('label'),s=document.createElement('select');l.append(t,s);for(const v of ['Untested','Pass','Fail','Blocked'])s.add(new Option(v,v));document.getElementById('checks').append(l);return s});
-document.getElementById('save').onclick=()=>{const body=['MESH NEXUS | Windows Beta 01',new Date().toISOString().slice(0,10),'',...tests.map((t,i)=>fields[i].value+'  |  '+t),'',document.getElementById('notes').value].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.download='Mesh-Nexus-Beta-Feedback.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-</script></html>
+const tallyEl=document.getElementById('tally');
+const fields=tests.map(t=>{
+  const l=document.createElement('label'),s=document.createElement('select');
+  l.append(t,s);
+  for(const v of ['Untested','Pass','Fail','Blocked'])s.add(new Option(v,v));
+  s.addEventListener('change',updateTally);
+  document.getElementById('checks').append(l);
+  return s;
+});
+function updateTally(){
+  const c={Pass:0,Fail:0,Blocked:0,Untested:0};
+  fields.forEach(f=>{c[f.value]=(c[f.value]||0)+1});
+  tallyEl.replaceChildren(...[
+    ['Pass: '+c.Pass,'pass'],
+    ['Fail: '+c.Fail,'fail'],
+    ['Blocked: '+c.Blocked,'blocked'],
+    ['Untested: '+c.Untested,'']
+  ].map(([txt,cls])=>{const s=document.createElement('span');s.className='pill '+cls;s.textContent=txt;return s}));
+}
+updateTally();
+document.getElementById('save').onclick=()=>{
+  const body=['MESH NEXUS | Windows Beta 01',new Date().toISOString().slice(0,10),'',...tests.map((t,i)=>fields[i].value+'  |  '+t),'',document.getElementById('notes').value].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));
+  a.download='Mesh-Nexus-Beta-Feedback.txt';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script>
+</body>
+</html>

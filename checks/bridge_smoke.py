@@ -12,12 +12,15 @@ start.available()
 p=subprocess.Popen([sys.executable,'-B','Bridge/nexus.py','--simulate','--no-browser'])
 try:
  url='http://127.0.0.1:8765'
+ opener=u.build_opener(u.ProxyHandler({}))
+ page=None
  for _ in range(70):
-  try:page=u.urlopen(url).read().decode();break
+  try:page=opener.open(url).read().decode();break
   except OSError:time.sleep(.1)
+ if page is None:raise RuntimeError('Dashboard did not respond on '+url)
  token=re.search("token='([^']+)'",page)[1]
- def state():return json.load(u.urlopen(url+'/api/state'))
- def post(**data):return json.load(u.urlopen(u.Request(url+'/api',data=json.dumps(data).encode(),headers={'X-Nexus-Token':token})))
+ def state():return json.load(opener.open(url+'/api/state'))
+ def post(**data):return json.load(opener.open(u.Request(url+'/api',data=json.dumps(data).encode(),headers={'X-Nexus-Token':token})))
  def rx(p,msg):
   post(action='inject',dest=p,text=msg);time.sleep(.55)
  a=state()
@@ -28,7 +31,7 @@ try:
  a=state()
  assert a['count']['Sent']==2 and a['count']['Blocked']==1 and a['count']['MC → MT']==1
  assert not a['enabled']
- assert json.load(u.urlopen(url+'/api/diagnostic-report'))['simulator']
+ assert json.load(opener.open(url+'/api/diagnostic-report'))['simulator']
  assert not Path('Bridge/history.sqlite3').exists()
  print('PASS HTTP pause, both routes, duplicate, diagnostics and USB choices')
 finally:p.terminate();p.wait()
