@@ -1,10 +1,21 @@
 # Mesh Nexus
 
-**Anubis Darkwatch · Windows beta v0.4.5-beta.1**
+**Anubis Darkwatch · Two networks. One Nexus.**
 
-Mesh Nexus connects one Meshtastic channel to one MeshCore channel through a Windows PC. You can try both directions in the simulator before connecting any hardware. For a live bridge, the PC runs the software and each network has its own USB radio.
+**[Open Mesh Nexus](https://anubisdarkwatch.github.io/Nexus-GO/nexus.html)** · [Hardware](https://anubisdarkwatch.github.io/Nexus-GO/nexus.html#devices) · [Downloads](https://anubisdarkwatch.github.io/Nexus-GO/nexus.html#downloads) · [Search the field guide](https://anubisdarkwatch.github.io/Nexus-GO/docs.html) · [Web flasher](https://anubisdarkwatch.github.io/Nexus-GO/#flasher)
 
-**[Download the Windows beta ZIP](https://github.com/anubisdarkwatch/Mesh-Nexus/archive/refs/heads/main.zip)** · [Beta notes](CHANGELOG.md) · [Portable receiver project](https://github.com/anubisdarkwatch/Nexus-GO)
+Mesh Nexus connects one Meshtastic channel and one MeshCore channel. Try the simulator without hardware, or connect two native USB gateway radios to relay messages. For portable packet monitoring and logging, see [Nexus GO](https://github.com/anubisdarkwatch/Nexus-GO).
+
+## Choose a build
+
+| Build | Get started |
+| --- | --- |
+| [Mesh Nexus USB 1.0.0-rc.1](https://github.com/anubisdarkwatch/Mesh-Nexus/tree/release/v1.0.0) | [Download the candidate](https://github.com/anubisdarkwatch/Mesh-Nexus/archive/refs/heads/release/v1.0.0.zip). Extract into a new folder and run **Start Mesh Nexus.bat** on Windows or `sh start.sh` on macOS and Linux. See the [remaining hardware checks](https://github.com/anubisdarkwatch/Mesh-Nexus/blob/release/v1.0.0/RELEASE-CHECKS.md). |
+| [USB 0.6.0](https://anubisdarkwatch.github.io/Nexus-GO/nexus.html#downloads) | [Desktop setup](https://anubisdarkwatch.github.io/Nexus-GO/docs.html#desktop) for Windows, macOS, Linux and Raspberry Pi OS. |
+| [Pi 5 + Whisplay Plus preview](https://anubisdarkwatch.github.io/Nexus-GO/docs.html#whisplay) | Use the separate Pi archive and run `sh start-whisplay.sh`. |
+| [Original Windows package](https://github.com/anubisdarkwatch/Mesh-Nexus/archive/refs/heads/main.zip) | This main branch still contains v0.4.5-beta.1. The instructions below apply to that version. |
+
+## Windows v0.4.5-beta.1
 
 ![Mesh Nexus dashboard in simulator mode with forwarding paused](docs/dashboard.png)
 
