@@ -1,0 +1,50 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Python unit tests
+        working-directory: Bridge
+        run: python -B -m unittest discover -s ../checks -v
+
+      - name: Run Node dashboard checks
+        run: |
+          node checks/test_boot.cjs
+          node checks/test_appearance.cjs
+
+      - name: Run simulator HTTP smoke test
+        run: python -B checks/bridge_smoke.py
+
+      - name: Verify SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $mismatches = 0
+          Get-Content SHA256SUMS.txt | ForEach-Object {
+            $parts = $_ -split '  ', 2
+            $expected = $parts[0]
+            $file = $parts[1]
+            $actual = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+            if ($actual -ne $expected) {
+              Write-Error "Checksum mismatch: $file"
+              $mismatches++
+            }
+          }
+          if ($mismatches -gt 0) { exit 1 }

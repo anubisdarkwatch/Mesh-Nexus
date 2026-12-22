@@ -20,7 +20,7 @@ try:
  if page is None:raise RuntimeError('Dashboard did not respond on '+url)
  token=re.search("token='([^']+)'",page)[1]
  def state():return json.load(opener.open(url+'/api/state'))
- def post(**data):return json.load(opener.open(u.Request(url+'/api',data=json.dumps(data).encode(),headers={'X-Nexus-Token':token})))
+ def post(**data):return json.load(opener.open(u.Request(url+'/api/action',data=json.dumps(data).encode(),headers={'X-Nexus-Token':token})))
  def rx(p,msg):
   post(action='inject',dest=p,text=msg);time.sleep(.55)
  a=state()

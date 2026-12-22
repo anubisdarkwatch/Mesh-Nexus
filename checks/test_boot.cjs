@@ -1,5 +1,5 @@
-const assert=require('node:assert/strict'), fs=require('fs'), vm=require('vm');
-const html=fs.readFileSync('dashboard.html','utf8');
+const assert=require('node:assert/strict'), fs=require('fs'), path=require('path'), vm=require('vm');
+const html=fs.readFileSync(path.join(__dirname,'..','Bridge','dashboard.html'),'utf8');
 const code=html.split('<script>')[1].split('</script>')[0];
 const prefs=new Map();
 function run(w,h,reduce=false){

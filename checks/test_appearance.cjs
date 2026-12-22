@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert');const html=fs.readFileSync('dashboard.html','utf8');const source=html.slice(html.lastIndexOf('(()=>{'),html.lastIndexOf('</script>'));
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');const html=fs.readFileSync(path.join(__dirname,'..','Bridge','dashboard.html'),'utf8');const source=html.slice(html.lastIndexOf('(()=>{'),html.lastIndexOf('</script>'));
 const store=new Map();
 function run(){let els={},buttons=['off','subtle','standard','darkwatch'].map(mode=>make({dataset:{rain:mode}}));let draws=0,clears=0,frames=new Map(),next=0;
 function make(extra={}){return Object.assign({listeners:{},addEventListener(k,v){this.listeners[k]=v},setAttribute(k,v){this[k]=v},getBoundingClientRect(){return {width:800,height:250}},getContext(){return {clearRect(){clears++},drawImage(){draws++}}}},extra)}
