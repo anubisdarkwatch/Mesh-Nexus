@@ -40,6 +40,23 @@ class LoraWireTests(unittest.TestCase):
         dec_grp = decode_meshcore_raw(grp, verify_signature=False)
         self.assertEqual(dec_grp["payload_type"], "GRP_TXT")
         self.assertTrue(dec_grp["is_public_channel"])
+        self.assertEqual(dec_grp["path_hash_bytes"], 1)
+
+    def test_meshcore_v114_multibyte_paths(self):
+        # 2-byte path hash (01 << 6 = 0x40), 2 hops (0x42) -> 4 path bytes
+        grp_2b = bytes([0x15, 0x42, 0xAA, 0xBB, 0xCC, 0xDD, MC_PUBLIC_HASH, 0x11, 0x22])
+        dec_2b = decode_meshcore_raw(grp_2b, verify_signature=False)
+        self.assertEqual(dec_2b["payload_type"], "GRP_TXT")
+        self.assertEqual(dec_2b["path_hash_bytes"], 2)
+        self.assertEqual(dec_2b["hops"], 2)
+        self.assertTrue(dec_2b["is_public_channel"])
+
+        # 3-byte path hash (10 << 6 = 0x80), 1 hop (0x81) -> 3 path bytes
+        grp_3b = bytes([0x15, 0x81, 0x10, 0x20, 0x30, MC_PUBLIC_HASH, 0x33, 0x44])
+        dec_3b = decode_meshcore_raw(grp_3b, verify_signature=False)
+        self.assertEqual(dec_3b["path_hash_bytes"], 3)
+        self.assertEqual(dec_3b["hops"], 1)
+        self.assertTrue(dec_3b["is_public_channel"])
 
     def test_lorawan_operator_filter(self):
         # Unconfirmed Data Up (0x40), TTN DevAddr 0x26001234

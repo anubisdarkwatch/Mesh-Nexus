@@ -196,10 +196,13 @@ def decode_meshcore_raw(raw: bytes, *, verify_signature: bool = True) -> dict:
     hdr = raw[0]
     route_type = hdr & 0x03
     payload_type = (hdr >> 2) & 0x0F
-    path_len = raw[1]
-    off = 2 + path_len
-    if route_type in (0, 3):  # transport codes present
-        off += 4
+    path_pos = 5 if route_type in (0, 3) else 1
+    if path_pos >= len(raw):
+        raise ValueError("MeshCore frame too short for path header")
+    path_field = raw[path_pos]
+    hash_size = ((path_field >> 6) & 0x03) + 1
+    hops = path_field & 0x3F
+    off = path_pos + 1 + hops * hash_size
     if off >= len(raw):
         raise ValueError("MeshCore payload offset out of range")
     payload = raw[off:]
@@ -208,7 +211,8 @@ def decode_meshcore_raw(raw: bytes, *, verify_signature: bool = True) -> dict:
         "network": "meshcore",
         "route_type": route_type,
         "payload_type": MC_TYPES.get(payload_type, f"TYPE_{payload_type}"),
-        "hops": path_len,
+        "hops": hops,
+        "path_hash_bytes": hash_size,
     }
 
     if payload_type == 4 and len(payload) >= 100:  # ADVERT
