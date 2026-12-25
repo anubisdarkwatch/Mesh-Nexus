@@ -75,3 +75,9 @@ If a port disappears, check the USB data cable, driver and companion firmware. I
 [Developer checks](READ-ME.txt) · [Sample settings](Bridge/config.example.json) · [File checksums](SHA256SUMS.txt)
 
 Bridge concept inspired by [Akita Engineering](https://github.com/AkitaEngineering/Akita-Meshtastic-Meshcore-Bridge). Bundled fonts include their individual license files in the Bridge folder.
+
+## License
+
+Copyright (C) 2026 Anubis Darkwatch.
+
+This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE) for details. Bundled fonts and third-party dependencies retain their respective licenses.
